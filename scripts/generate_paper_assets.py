@@ -432,16 +432,16 @@ def write_tables(e1, e2b, e2a, e2_long, e2_cnf, e4, e5, e6) -> None:
     lines += ["\\multicolumn{9}{l}{\\scriptsize $p_{\\mathrm{adj}}$: Holm--Bonferroni-adjusted paired Wilcoxon vs.\\ \\texttt{Xorricane-Default} within slice; $p_{\\mathrm{F}}$: two-sided Fisher's exact test on solve rate.} \\\\", "\\end{tabular}}", "\\end{table*}"]
     (TAB_DIR / "tab3_e2_long_cutoff.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Table 4: E2-CNF Unified Protocol Rigorous Audit
+    # Table 4: E2-CNF Unified Protocol Rigorous Audit (v2.1: measured overheads + Kissat + direct Deg-CnC tests!)
     lines = [
         "\\begin{table*}[t]",
         "\\centering",
-        "\\caption{Unified Pure-CNF Cube-and-Conquer Audit on Benchmark~B \\texttt{test\\_locked} (44 Instances, Single In-Process \\texttt{CaDiCaL~3.0.0} Protocol, 180k Conflict Budget, $T_{\\mathrm{cap}}=12$\\,s, Plus Native Linux \\texttt{Kissat~4.0.2}).}",
+        "\\caption{Unified Pure-CNF Cube-and-Conquer Audit on Benchmark~B \\texttt{test\\_locked} (44 Instances, Single In-Process \\texttt{CaDiCaL~3.0.0} Protocol, 180k Conflict Budget, $T_{\\mathrm{cap}}=12$\\,s, Plus Native Linux \\texttt{Kissat~4.0.2}). All Selection Overheads Are Measured Directly and Charged Symmetrically.}",
         "\\label{tab:e2b_cnf_audit}",
         "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{lccccccc}",
         "\\toprule",
-        "Method (Splitting Rule) & Solved & PAR-2 (s) [95\\% Mean CI] & Med.\\ Sol.\\ (s) & Ovh.\\ (s) & $p_{\\mathrm{F}}$ vs.\\ C300 & $p_{\\mathrm{adj}}$ vs.\\ C300 & $N^*$ Med.\\ [Range] \\\\",
+        "Method (Splitting Rule) & Solved & PAR-2 (s) [95\\% Mean CI] & Med.\\ Sol.\\ (s) & Ovh.\\ (ms) & $p_{\\mathrm{F}}$ vs.\\ C300 & $p_{\\mathrm{adj}}$ vs.\\ Deg-CnC ($\\delta$) & $N^*$ Med.\\ [Range] \\\\",
         "\\midrule",
     ]
     c_order = [
@@ -450,28 +450,48 @@ def write_tables(e1, e2b, e2a, e2_long, e2_cnf, e4, e5, e6) -> None:
         "PublicIncidence-CnC",
         "EvoCNF-GP-WithKeyRole",
         "RandomVar-CnC-k4 (5-seed)",
-        "Manual-KeyBit-CnC-Deg",
         "Manual-KeyBit-CnC-Seq",
+        "Manual-KeyBit-CnC-Deg",
         "Kissat-4.0.2-Default",
         "CaDiCaL-3.0.0-Default",
     ]
     sd_map = e2_cnf["stats_vs_cadical_default"]
+    dg_map = e2_cnf.get("stats_vs_degree_cnc", {})
     for k in c_order:
         if k not in e2_cnf["summary"]:
             continue
         s = e2_cnf["summary"][k]
         ci = s["par2_ci95_mean"]
         ms = f"{s['median_solved_s']:.3f}" if s.get("median_solved_s") is not None else "---"
-        pf = f"{sd_map[k]['fisher_p']:.4f}" if k in sd_map else "---"
-        pa = _fmt_p(sd_map[k]["p_adj_holm"]) if k in sd_map else "---"
+        if k == "RandomVar-CnC-k4 (5-seed)":
+            fr = sd_map[k]["fisher_p_range"]
+            pf = f"[{fr[0]:.3f},{fr[1]:.3f}]"
+            sol_txt = f"43.4 ({s['n_solved_range'][0]}--{s['n_solved_range'][1]})/44"
+        elif k in sd_map:
+            pf = f"{sd_map[k]['fisher_p']:.4f}"
+            sol_txt = f"{s['n_solved']}/44"
+        else:
+            pf = "---"
+            sol_txt = f"{s['n_solved']}/44"
+        if k in dg_map:
+            dg = dg_map[k]
+            pd_col = f"{_fmt_p(dg['p_adj_holm'])} ({dg['delta']:.2f})"
+        else:
+            pd_col = "---"
         if k in e2_cnf["gp_runs"]:
             gr = e2_cnf["gp_runs"][k]
             ns_txt = f"{gr['n_star_median']:.1f} [{gr['n_star_range'][0]:.1f}, {gr['n_star_range'][1]:.1f}]"
         else:
             ns_txt = "0 (no GP)" if "CnC" in k else "---"
-        sol_txt = f"{s['n_solved']:.1f}/44" if isinstance(s["n_solved"], float) else f"{s['n_solved']}/44"
-        lines.append(f"{_tex_esc(k)} & {sol_txt} & {s['par2']:.4f} [{ci[0]:.2f}, {ci[1]:.2f}] & {ms} & {s['mean_overhead_s']:.3f} & {pf} & {pa} & {ns_txt} \\\\")
-    lines += ["\\bottomrule", "\\multicolumn{8}{l}{\\scriptsize \\texttt{Manual-KeyBit-CnC} splits strictly on unknown key bits (vars $1\\text{--}128$ not unit-fixed); \\texttt{Degree-CnC-k4} splits on the 4 highest-degree formula variables ($k=4$, pilot 2,000, zero overhead).} \\\\", "\\end{tabular}}", "\\end{table*}"]
+        ovh_ms = f"{s.get('mean_overhead_ms', s.get('mean_overhead_s', 0.0)*1000.0):.1f}"
+        lines.append(f"{_tex_esc(k)} & {sol_txt} & {s['par2']:.4f} [{ci[0]:.2f}, {ci[1]:.2f}] & {ms} & {ovh_ms} & {pf} & {pd_col} & {ns_txt} \\\\")
+    lines += [
+        "\\bottomrule",
+        "\\multicolumn{8}{l}{\\scriptsize $p_{\\mathrm{F}}$: two-sided Fisher's exact test vs.\\ \\texttt{CaDiCaL-3.0.0-Default}; for \\texttt{RandomVar-CnC-k4}, range spans 5 integer seeds ([43, 44, 44, 43, 43], accounting for repeated-seed dependence).} \\\\",
+        "\\multicolumn{8}{l}{\\scriptsize $p_{\\mathrm{adj}}$ vs.\\ \\texttt{Deg-CnC} ($\\delta$): Holm--Bonferroni paired Wilcoxon and Cliff's $\\delta$ comparing \\texttt{Degree-CnC-k4} directly against each row (negative $\\delta$: \\texttt{Deg-CnC} faster).} \\\\",
+        "\\end{tabular}}",
+        "\\end{table*}",
+    ]
     (TAB_DIR / "tab4_e2b_cnf_audit.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     # Table 5: E2-A Published Benchmark A (20 locked instances)
@@ -517,12 +537,12 @@ def write_tables(e1, e2b, e2a, e2_long, e2_cnf, e4, e5, e6) -> None:
     lines = [
         "\\begin{table}[t]",
         "\\centering",
-        f"\\caption{{E5 Expanded Observability Audit ({e5.get('n_per_regime', 6)} Inst./Regime, $T_{{\\mathrm{{cap}}}}={e5['t_cap_s']}$\\,s, External SP~800-232 Re-Encryption Verified on 100\\% of SAT Models).}}",
+        f"\\caption{{E5 Expanded Observability Audit ({e5.get('n_per_regime', 6)} Inst./Regime, $T_{{\\mathrm{{cap}}}}={e5['t_cap_s']}$\\,s). External SP~800-232 Re-Encryption Verified 59/59 (100\\%) of All Returned SAT Models (1 \\texttt{{Xorricane}} Timeout on \\texttt{{NM-2Q}}).}}",
         "\\label{tab:e5_observability}",
         "\\resizebox{\\columnwidth}{!}{%",
         "\\begin{tabular}{lcccc}",
         "\\toprule",
-        "Config / Threat & C300 Ver.\\ (Uniq.) & C300 Med.\\ (s) & Xorr.\\ Ver. & Xorr.\\ Med.\\ (s) \\\\",
+        "Config / Threat & C300 Sol.\\ (Ver./Uniq.) & C300 Med.\\ (s) & Xorr.\\ Sol.\\ (Ver.) & Xorr.\\ Med.\\ (s) \\\\",
         "\\midrule",
     ]
     for cname, r in reg_dict.items():
@@ -530,9 +550,18 @@ def write_tables(e1, e2b, e2a, e2_long, e2_cnf, e4, e5, e6) -> None:
         x = r["xorricane_xnf"]
         cm = f"{c['median_solved_s']:.3f}" if c.get("median_solved_s") is not None else "---"
         xm = f"{x['median_solved_s']:.3f}" if x.get("median_solved_s") is not None else "---"
-        xv = x.get("verified", x["solved"])
-        lines.append(f"{_tex_esc(cname)} & {c['verified']}/{r['n_instances']} ({c['unique_confirmed']}) & {cm} & {xv}/{r['n_instances']} & {xm} \\\\")
-    lines += ["\\bottomrule", "\\end{tabular}}", "\\end{table}"]
+        cs = c.get("solved", c["verified"])
+        xs = x["solved"]
+        xv = x.get("verified", xs)
+        c_cell = f"{cs}/{r['n_instances']} ({c['verified']}/{cs}, U:{c['unique_confirmed']})" if cs > 0 else f"0/{r['n_instances']} (---)"
+        x_cell = f"{xs}/{r['n_instances']} ({xv}/{xs})" if xs > 0 else f"0/{r['n_instances']} (---)"
+        lines.append(f"{_tex_esc(cname)} & {c_cell} & {cm} & {x_cell} & {xm} \\\\")
+    lines += [
+        "\\bottomrule",
+        "\\multicolumn{5}{l}{\\scriptsize Unsolved entries on \\texttt{NR-Tag-Only} and the single \\texttt{NM-2Q} \\texttt{Xorricane} entry are $T_{\\mathrm{cap}}=8$\\,s timeouts, not verification failures.} \\\\",
+        "\\end{tabular}}",
+        "\\end{table}",
+    ]
     (TAB_DIR / "tab7_e5_observability.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     # Table 8: E6 OOD zero-shot transfer (with explicit p_act definition!)

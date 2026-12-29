@@ -16,8 +16,8 @@ Reproducible benchmark suite, native C++17 $\mathbb{F}_2$-closure scorer, and ev
 | Bench. B (44 locked, `T_cap=12 s`) | `Kissat 4.0.2` **39/44** (4.04 s) > `CaDiCaL 3.0.0` 37/44 (4.18 s) > `Xorricane` 30/44 (7.67 s) > `2-Xornado` 15/44 (18.34 s) |
 | Bench. B Hard (18 inst., `T_cap=60 s`, C++17) | `Kissat 4.0.2` **14/18** (30.49 s) > `LC-Seed101-Cpp (k=8 MV)` **8/18** (66.71 s, +2 solves, `p=0.674`) > `Xorricane-Default` 6/18 (80.02 s) > `LC-Seed100`/`PairForce` 4/18 (93.36 s) > `2-Xornado` 1/18 (114.02 s) |
 | Bench. A Hard (`a in {3,4}`, `n=16`, `T_cap=60 s`) | `2-Xornado` **4/16** (91.76 s) and `Kissat 4.0.2` **4/16** (96.90 s) > `Xorricane` & `LC-Seed101-Cpp` 2/16 (105.00 s) |
-| Unified CNF-CnC Audit (44 locked, `180k` conf) | `Degree-CnC-k4` (zero GP, zero overhead) **44/44 (0.404 s, `p_adj < 1e-4`)** > `EvoCNF-GP-NoRole` 44/44 (0.495 s) > `PublicIncidence-CnC` 44/44 (0.611 s) > `EvoCNF-GP-WithKeyRole` 44/44 (0.753 s) > `RandomVar-CnC` 43.4/44 (0.882 s) > `Manual-KeyBit-CnC-Deg/Seq` 43/44 (1.601-1.641 s) |
-| Expanded E5 Audit (6 inst./regime = 42 runs) | 30/30 `CaDiCaL` SAT keys externally verified & unique; 29/30 `Xorricane` verified (3.3-8.5x faster median); 0/6 on both `NR-Tag-Only` regimes |
+| Unified CNF-CnC Audit (44 locked, `180k` conf, measured ovh.) | `Degree-CnC-k4` (14.5 ms ovh.) **44/44 (0.486 s)** > `EvoCNF-GP-NoRole` 44/44 (0.503 s, 242 ms) > `PublicIncidence-CnC` 44/44 (0.615 s, `p_adj=0.0002`) > `EvoCNF-GP-WithKeyRole` 44/44 (0.781 s, `p_adj<1e-4`) > `RandomVar-CnC` 43-44/44 (0.817 s) > `Manual-KeyBit-CnC-Seq/Deg` 43/44 (1.533-1.654 s) > `Kissat 4.0.2` 39/44 (4.038 s, `p_adj<1e-4`) > `CaDiCaL 3.0.0` 37/44 (4.198 s) |
+| Expanded E5 Audit (6 inst./regime = 42 runs) | 30/30 `CaDiCaL` SAT models externally verified & unique; 29/30 `Xorricane` solved (1 timeout on `NM-2Q`, **29/29 returned SAT models verified**, 59/59 combined = 100%, 3.3-8.5x faster median); 0/6 on both `NR-Tag-Only` regimes |
 
 All raw logs and SHA-256 checksums live under `results/raw_json/` and `results/MANIFEST_SHA256.txt`. Full 12-round NIST SP 800-232 Ascon-AEAD128 remains secure and unbroken.
 
