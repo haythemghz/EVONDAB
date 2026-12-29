@@ -95,7 +95,7 @@
     {
       "name": "19_git_repo_neutral_and_clean",
       "ok": true,
-      "detail": "tracked=93, forbidden=[]"
+      "detail": "tracked=99, forbidden=[]"
     },
     {
       "name": "20_full_round_honest_disclaimer",
