@@ -1,0 +1,106 @@
+{
+  "passed": 20,
+  "total": 20,
+  "checks": [
+    {
+      "name": "1_bibtex_keys_valid",
+      "ok": true,
+      "detail": "cited=20, missing=[]"
+    },
+    {
+      "name": "2_all_refs_defined",
+      "ok": true,
+      "detail": "refs=22, missing=[]"
+    },
+    {
+      "name": "3_author_order_and_orcids",
+      "ok": true,
+      "detail": "Hermassi 1st, Ghazouani* 2nd w/ ORCIDs"
+    },
+    {
+      "name": "4_zero_forbidden_terms",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "5_abstract_word_count",
+      "ok": true,
+      "detail": "words=223"
+    },
+    {
+      "name": "6_page_count_le_16",
+      "ok": true,
+      "detail": "pages=11"
+    },
+    {
+      "name": "7_latex_clean_build",
+      "ok": true,
+      "detail": "err=0, undef=0, float_large=0, bib_warn=0"
+    },
+    {
+      "name": "8_cover_letter_1page",
+      "ok": true,
+      "detail": "pages=1"
+    },
+    {
+      "name": "9_all_raw_jsons_present",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "10_exact_sbox_and_solver_notes",
+      "ok": true,
+      "detail": "50-clause S-box & kissat->maplechrono disclosed"
+    },
+    {
+      "name": "11_no_stacked_headings",
+      "ok": true,
+      "detail": "stacked=[]"
+    },
+    {
+      "name": "12_zero_hardcoded_refs",
+      "ok": true,
+      "detail": "hard_refs=[]"
+    },
+    {
+      "name": "13_intro_roadmap_present",
+      "ok": true,
+      "detail": "roadmap w/ \\ref{sec:...}"
+    },
+    {
+      "name": "14_abs_conc_overlap_le_15pct",
+      "ok": true,
+      "detail": "jaccard=0.021"
+    },
+    {
+      "name": "15_deai_lexical_clean",
+      "ok": true,
+      "detail": "cliches=[]"
+    },
+    {
+      "name": "16_narrative_prose_compact_lists",
+      "ok": true,
+      "detail": "itemize_items=14"
+    },
+    {
+      "name": "17_figs_and_tabs_present",
+      "ok": true,
+      "detail": "figs=6, tabs=8"
+    },
+    {
+      "name": "18_json_latex_e1_reconciled",
+      "ok": true,
+      "detail": "Xorricane-XNF=14/50"
+    },
+    {
+      "name": "19_git_repo_neutral_and_clean",
+      "ok": true,
+      "detail": "tracked=3, forbidden=[]"
+    },
+    {
+      "name": "20_full_round_honest_disclaimer",
+      "ok": true,
+      "detail": "full 12-round Ascon-AEAD128 remains secure"
+    }
+  ]
+}

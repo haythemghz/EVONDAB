@@ -1,0 +1,21 @@
+{
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.2",
+  "torch": "2.6.0+cu124",
+  "cuda_available": true,
+  "pysat": "1.9.dev28",
+  "scipy": "1.15.1",
+  "sklearn": "1.6.1",
+  "xorricane": {
+    "image": "jdanner/xorricane:latest",
+    "version": "0.4.2.11",
+    "license": "GPL-3.0"
+  },
+  "two_xornado": {
+    "image": "jdanner/2xornado:latest",
+    "version": "official docker",
+    "e0_status": "SAT"
+  },
+  "upstream_xorricane_paper_sha": "557e72d99bb86351b8a96d00f29db5e50c53bbd8",
+  "upstream_2xornado_sha": "ec12af86f27926a447ce1e1b8d26f1a0d3ed4c34"
+}

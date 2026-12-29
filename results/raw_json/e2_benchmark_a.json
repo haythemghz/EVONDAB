@@ -1,0 +1,1248 @@
+{
+  "experiment": "e2a_published_benchmark_a_lincascade",
+  "t_cap_s": 20,
+  "splits": {
+    "train": [
+      "tmp0iipytzv",
+      "tmp9gbqngnw",
+      "tmpfk2l8fp8",
+      "tmpp37vvrx3",
+      "tmpxo7vqinw",
+      "tmp15coy4cx",
+      "tmpygbjjrlw",
+      "tmp985tm6cn",
+      "tmpt6tapbf8",
+      "tmp94o0gmwt",
+      "tmpvxk1t18u",
+      "tmpd09_hno1",
+      "tmpwt5c6baf",
+      "tmpxay2pwk_",
+      "tmpuggynikc",
+      "tmpkquig1jt",
+      "tmpnvqgr30h",
+      "tmpgmh2blh0",
+      "tmpdchqvtq0",
+      "tmpp4b0ewm7"
+    ],
+    "validation": [
+      "tmp0tosg3n5",
+      "tmpn0jud_to",
+      "tmp5zu62cf_",
+      "tmpr4uys4o7",
+      "tmpilvbsjx4",
+      "tmp3713euho",
+      "tmpc_s53oho",
+      "tmpykpm_zhq",
+      "tmp86kx4ru_",
+      "tmp3g3f82vv"
+    ],
+    "test_locked": [
+      "tmp1xxpavq5",
+      "tmpagq8f1bj",
+      "tmpol5vgpas",
+      "tmppgtmoyen",
+      "tmpm5w08w7w",
+      "tmp0_2yv2md",
+      "tmp4ui7zlie",
+      "tmp_d1xrbgn",
+      "tmpshc_0lf2",
+      "tmpwchcc7lm",
+      "tmpt2t5c67b",
+      "tmp5sodla4w",
+      "tmps5kwn9kv",
+      "tmpi99x1s4z",
+      "tmpw9ndilvc",
+      "tmplb20x4sa",
+      "tmpborqf5jg",
+      "tmpv1bh0ebt",
+      "tmppdzw6ahj",
+      "tmpn1uaqlcc"
+    ]
+  },
+  "summary": {
+    "Xorricane-Default": {
+      "n_instances": 20,
+      "n_solved": 6,
+      "solve_rate": 0.3,
+      "par2": 28.0043,
+      "par2_ci95": [
+        40.0,
+        20.0115,
+        40.0
+      ],
+      "med_conflicts": 0.0,
+      "mean_overhead_s": 0.0,
+      "mean_n_multi": 0.0,
+      "cactus": [
+        [
+          1,
+          0.01
+        ],
+        [
+          2,
+          0.011
+        ],
+        [
+          3,
+          0.012
+        ],
+        [
+          4,
+          0.013
+        ],
+        [
+          5,
+          0.018
+        ],
+        [
+          6,
+          0.023
+        ]
+      ]
+    },
+    "Xorricane-OptunaTPE-Flags": {
+      "n_instances": 20,
+      "n_solved": 6,
+      "solve_rate": 0.3,
+      "par2": 28.0068,
+      "par2_ci95": [
+        40.0,
+        20.0145,
+        40.0
+      ],
+      "med_conflicts": 0.0,
+      "mean_overhead_s": 0.0,
+      "mean_n_multi": 0.0,
+      "cactus": [
+        [
+          1,
+          0.018
+        ],
+        [
+          2,
+          0.019
+        ],
+        [
+          3,
+          0.021
+        ],
+        [
+          4,
+          0.024
+        ],
+        [
+          5,
+          0.026
+        ],
+        [
+          6,
+          0.029
+        ]
+      ]
+    },
+    "LinCascade-GP-Xorricane": {
+      "n_instances": 20,
+      "n_solved": 6,
+      "solve_rate": 0.3,
+      "par2": 28.0034,
+      "par2_ci95": [
+        40.0,
+        20.007,
+        40.0
+      ],
+      "med_conflicts": 0.0,
+      "mean_overhead_s": 0.0,
+      "mean_n_multi": 0.0,
+      "cactus": [
+        [
+          1,
+          0.009
+        ],
+        [
+          2,
+          0.009
+        ],
+        [
+          3,
+          0.01
+        ],
+        [
+          4,
+          0.011
+        ],
+        [
+          5,
+          0.014
+        ],
+        [
+          6,
+          0.014
+        ]
+      ]
+    },
+    "2-Xornado-Default": {
+      "n_instances": 20,
+      "n_solved": 8,
+      "solve_rate": 0.4,
+      "par2": 25.2812,
+      "par2_ci95": [
+        40.0,
+        3.1225,
+        40.0
+      ],
+      "med_conflicts": 0.0,
+      "mean_overhead_s": 0.0,
+      "mean_n_multi": 0.0,
+      "cactus": [
+        [
+          1,
+          0.15
+        ],
+        [
+          2,
+          0.209
+        ],
+        [
+          3,
+          0.217
+        ],
+        [
+          4,
+          0.238
+        ],
+        [
+          5,
+          0.275
+        ],
+        [
+          6,
+          0.357
+        ],
+        [
+          7,
+          5.888
+        ],
+        [
+          8,
+          18.291
+        ]
+      ]
+    },
+    "ReLin-GP-2Xornado": {
+      "n_instances": 20,
+      "n_solved": 6,
+      "solve_rate": 0.3,
+      "par2": 28.2275,
+      "par2_ci95": [
+        40.0,
+        20.5887,
+        40.0
+      ],
+      "med_conflicts": 0.0,
+      "mean_overhead_s": 0.1292,
+      "mean_n_multi": 0.0,
+      "cactus": [
+        [
+          1,
+          0.60961
+        ],
+        [
+          2,
+          0.62544
+        ],
+        [
+          3,
+          0.63373
+        ],
+        [
+          4,
+          0.74409
+        ],
+        [
+          5,
+          0.75948
+        ],
+        [
+          6,
+          1.17742
+        ]
+      ]
+    }
+  },
+  "xorr_runs": [
+    {
+      "seed": 1100,
+      "mode": "xnf",
+      "pool_mode": "lincascade",
+      "config": {
+        "pop_size": 5,
+        "generations": 3,
+        "use_cegis": true,
+        "use_nsga2": true,
+        "use_parsimony": true,
+        "use_pheno_dedup": true,
+        "prescreen_k": 3,
+        "n_allowed_feats": 13
+      },
+      "offline_elapsed_s": 345.088,
+      "n_unique_solver_evals": 14,
+      "geno_cache_hits": 0,
+      "pheno_cache_hits": 5,
+      "history": [
+        {
+          "gen": 0,
+          "best_par2": 2.55303,
+          "best_solve_rate": 0.75,
+          "best_complexity": 7,
+          "mean_par2": 5.53325,
+          "batch": [
+            "tmp0iipytzv",
+            "tmp94o0gmwt",
+            "tmp9gbqngnw",
+            "tmpp37vvrx3"
+          ],
+          "best_expr": "max(2, lin_weight)",
+          "pheno_hits_cum": 0
+        },
+        {
+          "gen": 1,
+          "best_par2": 5.03436,
+          "best_solve_rate": 0.5,
+          "best_complexity": 4,
+          "mean_par2": 6.03039,
+          "batch": [
+            "tmp0iipytzv",
+            "tmp94o0gmwt",
+            "tmp985tm6cn",
+            "tmpp37vvrx3"
+          ],
+          "best_expr": "(pair_force + clause_collapse_yield)",
+          "pheno_hits_cum": 1
+        },
+        {
+          "gen": 2,
+          "best_par2": 7.51671,
+          "best_solve_rate": 0.25,
+          "best_complexity": 3,
+          "mean_par2": 8.01374,
+          "batch": [
+            "tmp0iipytzv",
+            "tmp15coy4cx",
+            "tmp94o0gmwt",
+            "tmpuggynikc"
+          ],
+          "best_expr": "sqrt_abs(equiv_cascade_yield)",
+          "pheno_hits_cum": 3
+        }
+      ],
+      "best_genome": {
+        "mode": "xnf",
+        "pool_mode": "lincascade",
+        "score_expr": "sqrt_abs(equiv_cascade_yield)",
+        "pol_expr": "1",
+        "complexity": 3,
+        "score_tree": {
+          "kind": "SQRT_ABS",
+          "value": null,
+          "feat_idx": null,
+          "children": [
+            {
+              "kind": "feat",
+              "value": null,
+              "feat_idx": 10,
+              "children": []
+            }
+          ]
+        },
+        "pol_tree": {
+          "kind": "const",
+          "value": 1.0,
+          "feat_idx": null,
+          "children": []
+        },
+        "gp_len": 8,
+        "dh": "vsids",
+        "pp": "fls_scc",
+        "ip": "no",
+        "po": "save",
+        "rh": "lbd",
+        "use_lgj": true,
+        "xorn_dh": "mp",
+        "xorn_pp": "fls_scc",
+        "xorn_fls": "no",
+        "xorn_score": false,
+        "pilot_budget": 8000
+      },
+      "val_metrics": {
+        "par2": 12.819518960004881,
+        "solve_rate": 0.2,
+        "med_conflicts": 0.0,
+        "mean_overhead_s": 0.1030461000133073,
+        "mean_redundancy": 0.0,
+        "mean_n_multi": 4.1
+      },
+      "pareto_front_val": [
+        {
+          "par2": 12.81952,
+          "solve_rate": 0.2,
+          "complexity": 3,
+          "expr": "sqrt_abs(equiv_cascade_yield)"
+        },
+        {
+          "par2": 12.81979,
+          "solve_rate": 0.2,
+          "complexity": 4,
+          "expr": "(pair_force + clause_collapse_yield)"
+        },
+        {
+          "par2": 12.81979,
+          "solve_rate": 0.2,
+          "complexity": 4,
+          "expr": "(pair_force + 2)"
+        },
+        {
+          "par2": 12.81979,
+          "solve_rate": 0.2,
+          "complexity": 6,
+          "expr": "max(max(2, clause_collapse_yield), clause_collapse_yield)"
+        }
+      ],
+      "test_locked": {
+        "par2": 28.027298580002643,
+        "solve_rate": 0.3,
+        "med_conflicts": 0.0,
+        "mean_overhead_s": 0.09713317500718403,
+        "mean_redundancy": 0.0,
+        "mean_n_multi": 4.5
+      },
+      "test_locked_times": [
+        0.06878,
+        0.06816,
+        0.07338,
+        0.07288,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        0.09502,
+        0.16775,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "test_locked_solved": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "seed": 1101,
+      "mode": "xnf",
+      "pool_mode": "lincascade",
+      "config": {
+        "pop_size": 5,
+        "generations": 3,
+        "use_cegis": true,
+        "use_nsga2": true,
+        "use_parsimony": true,
+        "use_pheno_dedup": true,
+        "prescreen_k": 3,
+        "n_allowed_feats": 13
+      },
+      "offline_elapsed_s": 616.462,
+      "n_unique_solver_evals": 19,
+      "geno_cache_hits": 0,
+      "pheno_cache_hits": 0,
+      "history": [
+        {
+          "gen": 0,
+          "best_par2": 2.5095,
+          "best_solve_rate": 0.75,
+          "best_complexity": 20,
+          "mean_par2": 5.02748,
+          "batch": [
+            "tmp0iipytzv",
+            "tmp9gbqngnw",
+            "tmpdchqvtq0",
+            "tmpfk2l8fp8"
+          ],
+          "best_expr": "max(-8, div(if(1>0, lin_deg, 2), (sbox_saturation - 1)))",
+          "pheno_hits_cum": 0
+        },
+        {
+          "gen": 1,
+          "best_par2": 7.502,
+          "best_solve_rate": 0.25,
+          "best_complexity": 23,
+          "mean_par2": 8.00788,
+          "batch": [
+            "tmp0iipytzv",
+            "tmpdchqvtq0",
+            "tmpuggynikc",
+            "tmpxo7vqinw"
+          ],
+          "best_expr": "max(log1p(min(pol_balance, sbox_saturation)), div(if(1>0, lin_deg, 2), (sbox_saturation - 1)))",
+          "pheno_hits_cum": 0
+        },
+        {
+          "gen": 2,
+          "best_par2": 10.0,
+          "best_solve_rate": 0.0,
+          "best_complexity": 4,
+          "mean_par2": 10.0,
+          "batch": [
+            "tmpdchqvtq0",
+            "tmpgmh2blh0",
+            "tmpvxk1t18u",
+            "tmpxo7vqinw"
+          ],
+          "best_expr": "(pair_force + clause_collapse_yield)",
+          "pheno_hits_cum": 0
+        }
+      ],
+      "best_genome": {
+        "mode": "xnf",
+        "pool_mode": "lincascade",
+        "score_expr": "1",
+        "pol_expr": "div(-1, min(div(-2, lin_len_mean), lin_len_mean))",
+        "complexity": 8,
+        "score_tree": {
+          "kind": "const",
+          "value": 1.0,
+          "feat_idx": null,
+          "children": []
+        },
+        "pol_tree": {
+          "kind": "SAFE_DIV",
+          "value": null,
+          "feat_idx": null,
+          "children": [
+            {
+              "kind": "const",
+              "value": -1.0,
+              "feat_idx": null,
+              "children": []
+            },
+            {
+              "kind": "MIN",
+              "value": null,
+              "feat_idx": null,
+              "children": [
+                {
+                  "kind": "SAFE_DIV",
+                  "value": null,
+                  "feat_idx": null,
+                  "children": [
+                    {
+                      "kind": "const",
+                      "value": -2.0,
+                      "feat_idx": null,
+                      "children": []
+                    },
+                    {
+                      "kind": "feat",
+                      "value": null,
+                      "feat_idx": 1,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "kind": "feat",
+                  "value": null,
+                  "feat_idx": 1,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        "gp_len": 0,
+        "dh": "swl",
+        "pp": "fls_scc",
+        "ip": "no",
+        "po": "save_inv",
+        "rh": "lbd",
+        "use_lgj": true,
+        "xorn_dh": "mp",
+        "xorn_pp": "fls_scc",
+        "xorn_fls": "no",
+        "xorn_score": false,
+        "pilot_budget": 8000
+      },
+      "val_metrics": {
+        "par2": 12.802600000000002,
+        "solve_rate": 0.2,
+        "med_conflicts": 0.0,
+        "mean_overhead_s": 0.0,
+        "mean_redundancy": 0.0,
+        "mean_n_multi": 0.0
+      },
+      "pareto_front_val": [
+        {
+          "par2": 12.8026,
+          "solve_rate": 0.2,
+          "complexity": 8,
+          "expr": "1"
+        },
+        {
+          "par2": 12.8027,
+          "solve_rate": 0.2,
+          "complexity": 23,
+          "expr": "max(log1p(min(pol_balance, sbox_saturation)), div(if(1>0, lin_deg, 2), (sbox_saturation - 1)))"
+        },
+        {
+          "par2": 12.82008,
+          "solve_rate": 0.2,
+          "complexity": 4,
+          "expr": "(pair_force + clause_collapse_yield)"
+        },
+        {
+          "par2": 16.0,
+          "solve_rate": 0.0,
+          "complexity": 21,
+          "expr": "sqrt_abs((abs(sqrt_abs(lin_len_min)) - neg((sbox_saturation + lin_len_min))))"
+        }
+      ],
+      "test_locked": {
+        "par2": 28.00335,
+        "solve_rate": 0.3,
+        "med_conflicts": 0.0,
+        "mean_overhead_s": 0.0,
+        "mean_redundancy": 0.0,
+        "mean_n_multi": 0.0
+      },
+      "test_locked_times": [
+        0.009,
+        0.009,
+        0.011,
+        0.01,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        0.014,
+        0.014,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "test_locked_solved": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "xorn_runs": [
+    {
+      "seed": 1200,
+      "mode": "2xornado",
+      "pool_mode": "relin_single",
+      "config": {
+        "pop_size": 5,
+        "generations": 3,
+        "use_cegis": true,
+        "use_nsga2": true,
+        "use_parsimony": true,
+        "use_pheno_dedup": true,
+        "prescreen_k": 3,
+        "n_allowed_feats": 13
+      },
+      "offline_elapsed_s": 682.383,
+      "n_unique_solver_evals": 19,
+      "geno_cache_hits": 0,
+      "pheno_cache_hits": 0,
+      "history": [
+        {
+          "gen": 0,
+          "best_par2": 2.70205,
+          "best_solve_rate": 0.75,
+          "best_complexity": 23,
+          "mean_par2": 5.63168,
+          "batch": [
+            "tmp0iipytzv",
+            "tmp9gbqngnw",
+            "tmpfk2l8fp8",
+            "tmpuggynikc"
+          ],
+          "best_expr": "sqrt_abs(max(min((two_hop_nl_reach - -0.5), (bin_deg + clause_collapse_yield)), abs((sbox_saturation - lin_len_min))))",
+          "pheno_hits_cum": 0
+        },
+        {
+          "gen": 1,
+          "best_par2": 7.58577,
+          "best_solve_rate": 0.25,
+          "best_complexity": 23,
+          "mean_par2": 7.58802,
+          "batch": [
+            "tmp0iipytzv",
+            "tmp94o0gmwt",
+            "tmpkquig1jt",
+            "tmpuggynikc"
+          ],
+          "best_expr": "sqrt_abs(max(min((two_hop_nl_reach - -0.5), (bin_deg + bin_deg)), abs((sbox_saturation - lin_len_min))))",
+          "pheno_hits_cum": 0
+        },
+        {
+          "gen": 2,
+          "best_par2": 5.18089,
+          "best_solve_rate": 0.5,
+          "best_complexity": 4,
+          "mean_par2": 5.18669,
+          "batch": [
+            "tmp0iipytzv",
+            "tmp15coy4cx",
+            "tmp9gbqngnw",
+            "tmpuggynikc"
+          ],
+          "best_expr": "(pair_force + clause_collapse_yield)",
+          "pheno_hits_cum": 0
+        }
+      ],
+      "best_genome": {
+        "mode": "2xornado",
+        "pool_mode": "relin_single",
+        "score_expr": "(pair_force + clause_collapse_yield)",
+        "pol_expr": "1",
+        "complexity": 4,
+        "score_tree": {
+          "kind": "ADD",
+          "value": null,
+          "feat_idx": null,
+          "children": [
+            {
+              "kind": "feat",
+              "value": null,
+              "feat_idx": 5,
+              "children": []
+            },
+            {
+              "kind": "feat",
+              "value": null,
+              "feat_idx": 9,
+              "children": []
+            }
+          ]
+        },
+        "pol_tree": {
+          "kind": "const",
+          "value": 1.0,
+          "feat_idx": null,
+          "children": []
+        },
+        "gp_len": 8,
+        "dh": "vsids",
+        "pp": "fls_scc",
+        "ip": "no",
+        "po": "save",
+        "rh": "lbd",
+        "use_lgj": true,
+        "xorn_dh": "mp",
+        "xorn_pp": "fls_scc",
+        "xorn_fls": "no",
+        "xorn_score": false,
+        "pilot_budget": 8000
+      },
+      "val_metrics": {
+        "par2": 12.88317796000596,
+        "solve_rate": 0.2,
+        "med_conflicts": 0.0,
+        "mean_overhead_s": 0.12391075001505669,
+        "mean_redundancy": 0.0,
+        "mean_n_multi": 0.0
+      },
+      "pareto_front_val": [
+        {
+          "par2": 12.88318,
+          "solve_rate": 0.2,
+          "complexity": 4,
+          "expr": "(pair_force + clause_collapse_yield)"
+        },
+        {
+          "par2": 12.89432,
+          "solve_rate": 0.2,
+          "complexity": 42,
+          "expr": "max(if(neg(sqrt_abs(lin_len_mean))>0, min(neg(lin_len_min), 1), (sqrt_abs(pol_balance) + abs(lin_weight))), (div((lin_deg - equiv_cascade_yield), sqrt_abs(lin_weight)) + div((lin_len_min * pair_force), max(-2, bin_deg))))"
+        },
+        {
+          "par2": 12.90209,
+          "solve_rate": 0.2,
+          "complexity": 4,
+          "expr": "0.25"
+        },
+        {
+          "par2": 12.94253,
+          "solve_rate": 0.2,
+          "complexity": 19,
+          "expr": "sqrt_abs(max(min(((two_hop_nl_reach - -0.5) - -0.5), lin_deg), abs((sbox_saturation - lin_len_min))))"
+        }
+      ],
+      "test_locked": {
+        "par2": 28.227488665001466,
+        "solve_rate": 0.3,
+        "med_conflicts": 0.0,
+        "mean_overhead_s": 0.12920792000368236,
+        "mean_redundancy": 0.0,
+        "mean_n_multi": 0.0
+      },
+      "test_locked_times": [
+        0.60961,
+        0.63373,
+        0.74409,
+        0.62544,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        1.17742,
+        0.75948,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "test_locked_solved": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "seed": 1201,
+      "mode": "2xornado",
+      "pool_mode": "relin_single",
+      "config": {
+        "pop_size": 5,
+        "generations": 3,
+        "use_cegis": true,
+        "use_nsga2": true,
+        "use_parsimony": true,
+        "use_pheno_dedup": true,
+        "prescreen_k": 3,
+        "n_allowed_feats": 13
+      },
+      "offline_elapsed_s": 768.772,
+      "n_unique_solver_evals": 17,
+      "geno_cache_hits": 0,
+      "pheno_cache_hits": 2,
+      "history": [
+        {
+          "gen": 0,
+          "best_par2": 5.30174,
+          "best_solve_rate": 0.5,
+          "best_complexity": 8,
+          "mean_par2": 8.13437,
+          "batch": [
+            "tmp0iipytzv",
+            "tmp985tm6cn",
+            "tmp9gbqngnw",
+            "tmpwt5c6baf"
+          ],
+          "best_expr": "log1p(pair_force)",
+          "pheno_hits_cum": 0
+        },
+        {
+          "gen": 1,
+          "best_par2": 7.65904,
+          "best_solve_rate": 0.25,
+          "best_complexity": 4,
+          "mean_par2": 7.68027,
+          "batch": [
+            "tmp94o0gmwt",
+            "tmp985tm6cn",
+            "tmp9gbqngnw",
+            "tmpwt5c6baf"
+          ],
+          "best_expr": "(pair_force + clause_collapse_yield)",
+          "pheno_hits_cum": 1
+        },
+        {
+          "gen": 2,
+          "best_par2": 10.0,
+          "best_solve_rate": 0.0,
+          "best_complexity": 4,
+          "mean_par2": 10.0,
+          "batch": [
+            "tmp985tm6cn",
+            "tmpkquig1jt",
+            "tmpwt5c6baf",
+            "tmpxay2pwk_"
+          ],
+          "best_expr": "(pair_force + clause_collapse_yield)",
+          "pheno_hits_cum": 2
+        }
+      ],
+      "best_genome": {
+        "mode": "2xornado",
+        "pool_mode": "relin_single",
+        "score_expr": "(pair_force + clause_collapse_yield)",
+        "pol_expr": "two_hop_nl_reach",
+        "complexity": 4,
+        "score_tree": {
+          "kind": "ADD",
+          "value": null,
+          "feat_idx": null,
+          "children": [
+            {
+              "kind": "feat",
+              "value": null,
+              "feat_idx": 5,
+              "children": []
+            },
+            {
+              "kind": "feat",
+              "value": null,
+              "feat_idx": 9,
+              "children": []
+            }
+          ]
+        },
+        "pol_tree": {
+          "kind": "feat",
+          "value": null,
+          "feat_idx": 12,
+          "children": []
+        },
+        "gp_len": 8,
+        "dh": "vsids",
+        "pp": "fls_scc",
+        "ip": "no",
+        "po": "save",
+        "rh": "lbd",
+        "use_lgj": true,
+        "xorn_dh": "mp",
+        "xorn_pp": "fls_scc",
+        "xorn_fls": "no",
+        "xorn_score": true,
+        "pilot_budget": 8000
+      },
+      "val_metrics": {
+        "par2": 12.987462440004384,
+        "solve_rate": 0.2,
+        "med_conflicts": 0.0,
+        "mean_overhead_s": 0.12670983001298736,
+        "mean_redundancy": 0.0,
+        "mean_n_multi": 0.0
+      },
+      "pareto_front_val": [
+        {
+          "par2": 12.98746,
+          "solve_rate": 0.2,
+          "complexity": 4,
+          "expr": "(pair_force + clause_collapse_yield)"
+        },
+        {
+          "par2": 12.99952,
+          "solve_rate": 0.2,
+          "complexity": 4,
+          "expr": "(pair_force + clause_collapse_yield)"
+        },
+        {
+          "par2": 16.0,
+          "solve_rate": 0.0,
+          "complexity": 8,
+          "expr": "(pair_force + equiv_cascade_yield)"
+        },
+        {
+          "par2": 16.0,
+          "solve_rate": 0.0,
+          "complexity": 10,
+          "expr": "max(sqrt_abs(div(lin_deg, two_hop_nl_reach)), log1p(neg(two_hop_nl_reach)))"
+        }
+      ],
+      "test_locked": {
+        "par2": 28.44222692000134,
+        "solve_rate": 0.3,
+        "med_conflicts": 0.0,
+        "mean_overhead_s": 0.1281046250020154,
+        "mean_redundancy": 0.0,
+        "mean_n_multi": 0.0
+      },
+      "test_locked_times": [
+        1.17395,
+        0.57452,
+        0.97265,
+        0.80164,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        2.65763,
+        2.66415,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "test_locked_solved": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "best_xorr_genome": {
+    "mode": "xnf",
+    "pool_mode": "lincascade",
+    "score_expr": "1",
+    "pol_expr": "div(-1, min(div(-2, lin_len_mean), lin_len_mean))",
+    "complexity": 8,
+    "score_tree": {
+      "kind": "const",
+      "value": 1.0,
+      "feat_idx": null,
+      "children": []
+    },
+    "pol_tree": {
+      "kind": "SAFE_DIV",
+      "value": null,
+      "feat_idx": null,
+      "children": [
+        {
+          "kind": "const",
+          "value": -1.0,
+          "feat_idx": null,
+          "children": []
+        },
+        {
+          "kind": "MIN",
+          "value": null,
+          "feat_idx": null,
+          "children": [
+            {
+              "kind": "SAFE_DIV",
+              "value": null,
+              "feat_idx": null,
+              "children": [
+                {
+                  "kind": "const",
+                  "value": -2.0,
+                  "feat_idx": null,
+                  "children": []
+                },
+                {
+                  "kind": "feat",
+                  "value": null,
+                  "feat_idx": 1,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "feat",
+              "value": null,
+              "feat_idx": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "gp_len": 0,
+    "dh": "swl",
+    "pp": "fls_scc",
+    "ip": "no",
+    "po": "save_inv",
+    "rh": "lbd",
+    "use_lgj": true,
+    "xorn_dh": "mp",
+    "xorn_pp": "fls_scc",
+    "xorn_fls": "no",
+    "xorn_score": false,
+    "pilot_budget": 8000
+  },
+  "best_xorn_genome": {
+    "mode": "2xornado",
+    "pool_mode": "relin_single",
+    "score_expr": "(pair_force + clause_collapse_yield)",
+    "pol_expr": "1",
+    "complexity": 4,
+    "score_tree": {
+      "kind": "ADD",
+      "value": null,
+      "feat_idx": null,
+      "children": [
+        {
+          "kind": "feat",
+          "value": null,
+          "feat_idx": 5,
+          "children": []
+        },
+        {
+          "kind": "feat",
+          "value": null,
+          "feat_idx": 9,
+          "children": []
+        }
+      ]
+    },
+    "pol_tree": {
+      "kind": "const",
+      "value": 1.0,
+      "feat_idx": null,
+      "children": []
+    },
+    "gp_len": 8,
+    "dh": "vsids",
+    "pp": "fls_scc",
+    "ip": "no",
+    "po": "save",
+    "rh": "lbd",
+    "use_lgj": true,
+    "xorn_dh": "mp",
+    "xorn_pp": "fls_scc",
+    "xorn_fls": "no",
+    "xorn_score": false,
+    "pilot_budget": 8000
+  },
+  "optuna_best_genome": {
+    "mode": "xnf",
+    "pool_mode": "static_single",
+    "score_expr": "0",
+    "pol_expr": "1",
+    "complexity": 2,
+    "score_tree": {
+      "kind": "const",
+      "value": 0.0,
+      "feat_idx": null,
+      "children": []
+    },
+    "pol_tree": {
+      "kind": "const",
+      "value": 1.0,
+      "feat_idx": null,
+      "children": []
+    },
+    "gp_len": 0,
+    "dh": "lwl",
+    "pp": "fls_scc",
+    "ip": "no",
+    "po": "save_inv",
+    "rh": "lbd",
+    "use_lgj": false,
+    "xorn_dh": "mp",
+    "xorn_pp": "fls_scc",
+    "xorn_fls": "no",
+    "xorn_score": false,
+    "pilot_budget": 8000
+  },
+  "stats": {
+    "lincascade_vs_xorr_default": {
+      "statistic": 0.0,
+      "p_value": 0.043114446783075355,
+      "delta": -0.04,
+      "magnitude": "negligible"
+    },
+    "lincascade_vs_optuna_tpe": {
+      "statistic": 0.0,
+      "p_value": 0.027707849358079864,
+      "delta": -0.09,
+      "magnitude": "negligible"
+    },
+    "relin_vs_2xornado_default": {
+      "statistic": 0.0,
+      "p_value": 0.011718685599768628,
+      "delta": 0.16,
+      "magnitude": "small"
+    }
+  },
+  "amortization_xorr": 616462.0000014367,
+  "amortization_xorn": null,
+  "elapsed_s": 4627.44
+}

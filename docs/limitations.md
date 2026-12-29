@@ -1,0 +1,7 @@
+# Limitations & Negative/Null Findings Scope
+
+1. **No Attack Against Full Ascon-AEAD128:** All experiments operate on round-reduced configurations ($a \le 4$ for published Benchmark A; $a \le 3, b \le 2$ with partial key knowledge for Benchmark B). Full 12-round NIST SP 800-232 Ascon-AEAD128 remains completely secure.
+2. **Short Wall-Clock Cutoffs:** Due to multi-seed evolutionary budgets (10 seeds × multiple baselines), cutoffs are $T_{\text{cap}} \in \{12, 15, 20\}\text{ s}$. Longer timeouts (e.g., 60–300 s) may alter relative rankings between lazy Gauss-Jordan XNF solving and CDCL preprocessing.
+3. **Offline Synthesis Cost vs Amortization:** Genetic programming requires substantial offline solver evaluations; break-even amortization $N^*$ is explicitly computed and reported whenever online speedup is positive (and reported as $\infty$ when no speedup exists).
+4. **Windows Docker Overhead:** `Xorricane` and `2-Xornado` run inside persistent Linux Docker containers via `docker exec` on Windows, adding minor container-invocation latency (~20–60 ms). Internal solver wall-clock time is parsed directly from solver stdout so comparisons remain faithful; `policy_overhead_s` is strictly charged against our GP methods.
+5. **Symbolic Distinguisher Fixed-Key Dependence:** As verified in E3, compact 4-round rate-only Boolean expressions rediscovered by GP (`~dR[14]`) exhibit significant intra-key clustering (`ICC = 0.0129`, `VIF = 27.5×`), confirming that i.i.d. asymptotic estimates overstate practical single-key distinguishing power.

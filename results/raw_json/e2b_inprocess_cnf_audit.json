@@ -1,0 +1,31 @@
+{
+  "cadical_inproc": {
+    "n_solved": 37,
+    "par2": 4.1307,
+    "par2_boot": [
+      0.1147,
+      0.0877,
+      0.2666
+    ],
+    "med_conflicts": 1385.0,
+    "med_time_solved": 0.1088
+  },
+  "evocnf_gp_inproc": {
+    "n_solved": 44,
+    "par2": 0.5217,
+    "par2_boot": [
+      0.3455,
+      0.2751,
+      0.4421
+    ],
+    "med_conflicts": 1385.0,
+    "med_time_solved": 0.3455
+  },
+  "wilcoxon_evocnf_vs_cadical_inproc": {
+    "statistic": 429.0,
+    "p_value": 0.4483925865903302,
+    "delta": 0.3471,
+    "magnitude": "medium"
+  },
+  "fisher_exact_solve_rate_p": 0.012073
+}

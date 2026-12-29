@@ -1,0 +1,100 @@
+{
+  "experiment": "e0_correctness_gate",
+  "all_passed": true,
+  "elapsed_s": 20.15,
+  "checks": {
+    "1_nist_kats_and_roundtrips": {
+      "pass": true,
+      "roundtrips": 36
+    },
+    "2_inverse_permutation": {
+      "pass": true,
+      "rounds": [
+        1,
+        2,
+        4,
+        8,
+        12
+      ]
+    },
+    "3_sbox_cnf_1024": {
+      "pass": true,
+      "n_clauses": 50,
+      "valid_accepted": 32,
+      "invalid_rejected": 992,
+      "exact_1024": true
+    },
+    "4_cross_encoding_and_solvers": {
+      "pass": true,
+      "solvers": {
+        "cadical195": {
+          "status": "SAT",
+          "wall_s": 0.0311,
+          "verified": true
+        },
+        "cadical300": {
+          "status": "SAT",
+          "wall_s": 0.0535,
+          "verified": true
+        },
+        "glucose42": {
+          "status": "SAT",
+          "wall_s": 0.0282,
+          "verified": true
+        },
+        "maplechrono": {
+          "status": "SAT",
+          "wall_s": 0.194,
+          "verified": true
+        },
+        "CryptoMiniSat5-XOR": {
+          "status": "SAT",
+          "wall_s": 0.0321,
+          "verified": true
+        },
+        "Xorricane-XNF47": {
+          "status": "SAT",
+          "wall_s": 0.021,
+          "conflicts": 81,
+          "verified": true
+        },
+        "Xorricane-2XNF": {
+          "status": "SAT",
+          "wall_s": 0.008,
+          "conflicts": 0,
+          "verified": true
+        },
+        "2-Xornado-2XNF": {
+          "status": "SAT",
+          "wall_s": 0.673,
+          "conflicts": 0,
+          "extra": {
+            "wall_docker_s": 0.8023
+          }
+        },
+        "Xorricane-XNF47-GP": {
+          "status": "SAT",
+          "wall_s": 0.024,
+          "conflicts": 58,
+          "verified": true
+        }
+      }
+    },
+    "5_unsat_sanity": {
+      "pass": true,
+      "cadical300": "UNSAT",
+      "xorricane": "UNSAT"
+    }
+  },
+  "published_benchmark_a_count": 50,
+  "benchmark_b_counts": {
+    "train": 30,
+    "validation": 22,
+    "test_locked": 44
+  },
+  "benchmark_c_counts": {
+    "train": 12,
+    "validation": 6,
+    "test_locked": 18
+  }
+}

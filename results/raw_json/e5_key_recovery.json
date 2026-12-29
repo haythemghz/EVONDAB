@@ -1,0 +1,202 @@
+{
+  "experiment": "e5_key_recovery",
+  "t_cap_s": 8,
+  "configs": {
+    "a1_b1_k80_NR-Tag-Only": {
+      "a_rounds": 1,
+      "b_rounds": 1,
+      "n_unknown": 80,
+      "n_queries": 1,
+      "threat_label": "NR-Tag-Only",
+      "observe_rate_ct": false,
+      "n_instances": 2,
+      "cadical300": {
+        "solved": 0,
+        "verified": 0,
+        "unique_confirmed": 0,
+        "wilson_ci95": [
+          0.0,
+          0.658
+        ],
+        "par2": 16.0
+      },
+      "xorricane_xnf": {
+        "solved": 0,
+        "wilson_ci95": [
+          0.0,
+          0.658
+        ],
+        "par2": 16.0,
+        "med_confl": null
+      }
+    },
+    "a1_b1_k80_NR-CPA-16B": {
+      "a_rounds": 1,
+      "b_rounds": 1,
+      "n_unknown": 80,
+      "n_queries": 1,
+      "threat_label": "NR-CPA-16B",
+      "observe_rate_ct": true,
+      "n_instances": 2,
+      "cadical300": {
+        "solved": 2,
+        "verified": 2,
+        "unique_confirmed": 2,
+        "wilson_ci95": [
+          0.342,
+          1.0
+        ],
+        "par2": 0.0785
+      },
+      "xorricane_xnf": {
+        "solved": 2,
+        "wilson_ci95": [
+          0.342,
+          1.0
+        ],
+        "par2": 0.0215,
+        "med_confl": 857
+      }
+    },
+    "a1_b1_k80_NR-2Q": {
+      "a_rounds": 1,
+      "b_rounds": 1,
+      "n_unknown": 80,
+      "n_queries": 2,
+      "threat_label": "NR-2Q",
+      "observe_rate_ct": true,
+      "n_instances": 2,
+      "cadical300": {
+        "solved": 2,
+        "verified": 2,
+        "unique_confirmed": 2,
+        "wilson_ci95": [
+          0.342,
+          1.0
+        ],
+        "par2": 0.1015
+      },
+      "xorricane_xnf": {
+        "solved": 2,
+        "wilson_ci95": [
+          0.342,
+          1.0
+        ],
+        "par2": 0.0375,
+        "med_confl": 76
+      }
+    },
+    "a1_b1_k80_NM-2Q": {
+      "a_rounds": 1,
+      "b_rounds": 1,
+      "n_unknown": 80,
+      "n_queries": 2,
+      "threat_label": "NM-2Q",
+      "observe_rate_ct": true,
+      "n_instances": 2,
+      "cadical300": {
+        "solved": 2,
+        "verified": 2,
+        "unique_confirmed": 2,
+        "wilson_ci95": [
+          0.342,
+          1.0
+        ],
+        "par2": 0.1622
+      },
+      "xorricane_xnf": {
+        "solved": 2,
+        "wilson_ci95": [
+          0.342,
+          1.0
+        ],
+        "par2": 0.035,
+        "med_confl": 395
+      }
+    },
+    "a2_b1_k32_NR-Tag-Only": {
+      "a_rounds": 2,
+      "b_rounds": 1,
+      "n_unknown": 32,
+      "n_queries": 1,
+      "threat_label": "NR-Tag-Only",
+      "observe_rate_ct": false,
+      "n_instances": 2,
+      "cadical300": {
+        "solved": 0,
+        "verified": 0,
+        "unique_confirmed": 0,
+        "wilson_ci95": [
+          0.0,
+          0.658
+        ],
+        "par2": 16.0
+      },
+      "xorricane_xnf": {
+        "solved": 0,
+        "wilson_ci95": [
+          0.0,
+          0.658
+        ],
+        "par2": 16.0,
+        "med_confl": null
+      }
+    },
+    "a2_b1_k32_NR-CPA-16B": {
+      "a_rounds": 2,
+      "b_rounds": 1,
+      "n_unknown": 32,
+      "n_queries": 1,
+      "threat_label": "NR-CPA-16B",
+      "observe_rate_ct": true,
+      "n_instances": 2,
+      "cadical300": {
+        "solved": 2,
+        "verified": 2,
+        "unique_confirmed": 2,
+        "wilson_ci95": [
+          0.342,
+          1.0
+        ],
+        "par2": 0.0889
+      },
+      "xorricane_xnf": {
+        "solved": 2,
+        "wilson_ci95": [
+          0.342,
+          1.0
+        ],
+        "par2": 0.028,
+        "med_confl": 82
+      }
+    },
+    "a2_b1_k32_NR-2Q": {
+      "a_rounds": 2,
+      "b_rounds": 1,
+      "n_unknown": 32,
+      "n_queries": 2,
+      "threat_label": "NR-2Q",
+      "observe_rate_ct": true,
+      "n_instances": 2,
+      "cadical300": {
+        "solved": 2,
+        "verified": 2,
+        "unique_confirmed": 2,
+        "wilson_ci95": [
+          0.342,
+          1.0
+        ],
+        "par2": 0.2004
+      },
+      "xorricane_xnf": {
+        "solved": 2,
+        "wilson_ci95": [
+          0.342,
+          1.0
+        ],
+        "par2": 0.0645,
+        "med_confl": 114
+      }
+    }
+  }
+}

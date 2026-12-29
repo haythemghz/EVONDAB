@@ -1,0 +1,215 @@
+{
+  "bench_a": {
+    "Default": {
+      "solved": 2,
+      "n": 4,
+      "par2": 8.006,
+      "med_confl": 7870.0,
+      "mean_sim_ms": 0.0,
+      "mean_redundancy": 0.0
+    },
+    "Default_pp_scc": {
+      "solved": 1,
+      "n": 4,
+      "par2": 12.004,
+      "med_confl": 21138.5,
+      "mean_sim_ms": 0.0,
+      "mean_redundancy": 0.0
+    },
+    "Default_dh_lwl": {
+      "solved": 2,
+      "n": 4,
+      "par2": 8.0085,
+      "med_confl": 8376.0,
+      "mean_sim_ms": 0.0,
+      "mean_redundancy": 0.0
+    },
+    "Default_dh_swl": {
+      "solved": 2,
+      "n": 4,
+      "par2": 8.0065,
+      "med_confl": 8608.0,
+      "mean_sim_ms": 0.0,
+      "mean_redundancy": 0.0
+    },
+    "Default_ip_full": {
+      "solved": 2,
+      "n": 4,
+      "par2": 8.0072,
+      "med_confl": 5511.0,
+      "mean_sim_ms": 0.0,
+      "mean_redundancy": 0.0
+    },
+    "Default_po_inv": {
+      "solved": 2,
+      "n": 4,
+      "par2": 8.0083,
+      "med_confl": 7740.5,
+      "mean_sim_ms": 0.0,
+      "mean_redundancy": 0.0
+    },
+    "Static_Deg_8": {
+      "solved": 2,
+      "n": 4,
+      "par2": 8.0576,
+      "med_confl": 10035.0,
+      "mean_sim_ms": 29.09,
+      "mean_redundancy": 0.0
+    },
+    "Static_Deg_16": {
+      "solved": 2,
+      "n": 4,
+      "par2": 8.0549,
+      "med_confl": 9862.0,
+      "mean_sim_ms": 27.9,
+      "mean_redundancy": 0.0
+    },
+    "ReLin_Pair_8": {
+      "solved": 2,
+      "n": 4,
+      "par2": 8.1424,
+      "med_confl": 10080.5,
+      "mean_sim_ms": 216.57,
+      "mean_redundancy": 0.0
+    },
+    "LinCasc_Pair_8": {
+      "solved": 2,
+      "n": 4,
+      "par2": 8.1418,
+      "med_confl": 10070.0,
+      "mean_sim_ms": 217.99,
+      "mean_redundancy": 0.0
+    },
+    "LinCasc_Pair_16": {
+      "solved": 2,
+      "n": 4,
+      "par2": 8.2293,
+      "med_confl": 9997.5,
+      "mean_sim_ms": 425.52,
+      "mean_redundancy": 0.0
+    },
+    "LinCasc_Piv_8": {
+      "solved": 2,
+      "n": 4,
+      "par2": 8.1383,
+      "med_confl": 9319.0,
+      "mean_sim_ms": 212.68,
+      "mean_redundancy": 0.0
+    },
+    "LinCasc_Sat_8": {
+      "solved": 2,
+      "n": 4,
+      "par2": 8.14,
+      "med_confl": 9951.5,
+      "mean_sim_ms": 213.39,
+      "mean_redundancy": 0.0
+    }
+  },
+  "bench_b": {
+    "Default": {
+      "solved": 3,
+      "n": 4,
+      "par2": 4.0235,
+      "med_confl": 402.5,
+      "mean_sim_ms": 0.0,
+      "mean_redundancy": 0.0
+    },
+    "Default_pp_scc": {
+      "solved": 3,
+      "n": 4,
+      "par2": 4.0248,
+      "med_confl": 402.5,
+      "mean_sim_ms": 0.0,
+      "mean_redundancy": 0.0
+    },
+    "Default_dh_lwl": {
+      "solved": 2,
+      "n": 4,
+      "par2": 8.0202,
+      "med_confl": 10023.5,
+      "mean_sim_ms": 0.0,
+      "mean_redundancy": 0.0
+    },
+    "Default_dh_swl": {
+      "solved": 3,
+      "n": 4,
+      "par2": 4.0238,
+      "med_confl": 1582.0,
+      "mean_sim_ms": 0.0,
+      "mean_redundancy": 0.0
+    },
+    "Default_ip_full": {
+      "solved": 0,
+      "n": 4,
+      "par2": 16.0,
+      "med_confl": 33521.0,
+      "mean_sim_ms": 0.0,
+      "mean_redundancy": 0.0
+    },
+    "Default_po_inv": {
+      "solved": 3,
+      "n": 4,
+      "par2": 4.0232,
+      "med_confl": 1911.0,
+      "mean_sim_ms": 0.0,
+      "mean_redundancy": 0.0
+    },
+    "Static_Deg_8": {
+      "solved": 3,
+      "n": 4,
+      "par2": 4.3202,
+      "med_confl": 876.5,
+      "mean_sim_ms": 110.53,
+      "mean_redundancy": 0.0
+    },
+    "Static_Deg_16": {
+      "solved": 3,
+      "n": 4,
+      "par2": 4.3291,
+      "med_confl": 684.0,
+      "mean_sim_ms": 123.06,
+      "mean_redundancy": 0.0
+    },
+    "ReLin_Pair_8": {
+      "solved": 3,
+      "n": 4,
+      "par2": 5.0549,
+      "med_confl": 8176.5,
+      "mean_sim_ms": 932.49,
+      "mean_redundancy": 0.0
+    },
+    "LinCasc_Pair_8": {
+      "solved": 3,
+      "n": 4,
+      "par2": 4.994,
+      "med_confl": 8176.5,
+      "mean_sim_ms": 875.32,
+      "mean_redundancy": 0.0
+    },
+    "LinCasc_Pair_16": {
+      "solved": 3,
+      "n": 4,
+      "par2": 5.837,
+      "med_confl": 7826.5,
+      "mean_sim_ms": 1807.63,
+      "mean_redundancy": 0.0
+    },
+    "LinCasc_Piv_8": {
+      "solved": 3,
+      "n": 4,
+      "par2": 4.9919,
+      "med_confl": 876.5,
+      "mean_sim_ms": 878.61,
+      "mean_redundancy": 0.0
+    },
+    "LinCasc_Sat_8": {
+      "solved": 3,
+      "n": 4,
+      "par2": 5.0041,
+      "med_confl": 8176.5,
+      "mean_sim_ms": 882.59,
+      "mean_redundancy": 0.0
+    }
+  },
+  "redundancy_audit": {}
+}

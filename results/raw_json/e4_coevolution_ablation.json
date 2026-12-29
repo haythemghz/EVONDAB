@@ -1,0 +1,177 @@
+{
+  "experiment": "e4_component_ablation_matrix",
+  "source": "exact_locked_e2b_44_instances",
+  "t_cap_s": 12,
+  "n_test_locked": 44,
+  "variants": {
+    "1_Base_Xorricane": {
+      "n_instances": 44,
+      "n_solved": 30,
+      "solve_rate": 0.6818,
+      "par2": 7.6607,
+      "par2_ci95": [
+        0.035,
+        0.0495
+      ],
+      "med_conflicts": 207.0,
+      "mean_redundancy": 0.0,
+      "mean_n_multi": 0.0,
+      "mean_overhead_s": 0.0
+    },
+    "2_Static_OneShot_GP": {
+      "n_instances": 44,
+      "n_solved": 28,
+      "solve_rate": 0.6364,
+      "par2": 8.751,
+      "par2_ci95": [
+        0.038,
+        12.0265
+      ],
+      "med_conflicts": 143.0,
+      "mean_redundancy": 0.0,
+      "mean_n_multi": 0.0,
+      "mean_overhead_s": 0.0
+    },
+    "3_LinCascade_GP_ValSel": {
+      "n_instances": 44,
+      "n_solved": 30,
+      "solve_rate": 0.6818,
+      "par2": 7.6617,
+      "par2_ci95": [
+        4.3942,
+        10.9293
+      ],
+      "med_conflicts": 207.0,
+      "mean_redundancy": 0.0,
+      "mean_n_multi": 0.0,
+      "mean_overhead_s": 0.0,
+      "expr": "lin_len_min",
+      "complexity": 2
+    },
+    "4_LinCascade_ActiveMV_S1": {
+      "n_instances": 44,
+      "n_solved": 29,
+      "solve_rate": 0.6591,
+      "par2": 8.4765,
+      "par2_ci95": [
+        5.2593,
+        11.6855
+      ],
+      "med_conflicts": 145.0,
+      "mean_redundancy": 0.0,
+      "mean_n_multi": 4.61,
+      "mean_overhead_s": 0.3313,
+      "expr": "lin_deg",
+      "complexity": 2
+    },
+    "5_LinCascade_Collapse_S0": {
+      "n_instances": 44,
+      "n_solved": 26,
+      "solve_rate": 0.5909,
+      "par2": 10.1024,
+      "par2_ci95": [
+        6.8771,
+        13.3553
+      ],
+      "med_conflicts": 122.0,
+      "mean_redundancy": 0.0,
+      "mean_n_multi": 0.0,
+      "mean_overhead_s": 0.3288,
+      "expr": "if(1.25>0, clause_collapse_yield, lin_weight)",
+      "complexity": 7
+    },
+    "6_PairForce_LinCasc": {
+      "n_instances": 44,
+      "n_solved": 28,
+      "solve_rate": 0.6364,
+      "par2": 9.017,
+      "par2_ci95": [
+        0.4934,
+        12.4534
+      ],
+      "med_conflicts": 129.0,
+      "mean_redundancy": 0.0,
+      "mean_n_multi": 0.0,
+      "mean_overhead_s": 0.3319
+    },
+    "7_OptunaTPE_Flags": {
+      "n_instances": 44,
+      "n_solved": 26,
+      "solve_rate": 0.5909,
+      "par2": 9.8435,
+      "par2_ci95": [
+        0.0465,
+        24.0
+      ],
+      "med_conflicts": 164.0,
+      "mean_redundancy": 0.0,
+      "mean_n_multi": 0.0,
+      "mean_overhead_s": 0.0
+    },
+    "8_RandomGrammar": {
+      "n_instances": 44,
+      "n_solved": 30,
+      "solve_rate": 0.6818,
+      "par2": 7.927,
+      "par2_ci95": [
+        0.4359,
+        0.6554
+      ],
+      "med_conflicts": 176.0,
+      "mean_redundancy": 0.0,
+      "mean_n_multi": 0.0,
+      "mean_overhead_s": 0.3158
+    }
+  },
+  "wilcoxon_vs_lincascade": {
+    "1_Base_Xorricane": {
+      "statistic": 147.5,
+      "p_value": 0.20604672229344678,
+      "delta": 0.0429,
+      "magnitude": "negligible",
+      "p_adj_holm": 0.412093
+    },
+    "2_Static_OneShot_GP": {
+      "statistic": 175.0,
+      "p_value": 0.7364879427348935,
+      "delta": -0.0315,
+      "magnitude": "negligible",
+      "p_adj_holm": 0.736488
+    },
+    "4_LinCascade_ActiveMV_S1": {
+      "statistic": 0.0,
+      "p_value": 1.7343976283205784e-06,
+      "delta": -0.4721,
+      "magnitude": "medium",
+      "p_adj_holm": 1.2e-05
+    },
+    "5_LinCascade_Collapse_S0": {
+      "statistic": 0.0,
+      "p_value": 1.7343976283205784e-06,
+      "delta": -0.4938,
+      "magnitude": "large",
+      "p_adj_holm": 1.2e-05
+    },
+    "6_PairForce_LinCasc": {
+      "statistic": 0.0,
+      "p_value": 1.7343976283205784e-06,
+      "delta": -0.4793,
+      "magnitude": "large",
+      "p_adj_holm": 1.2e-05
+    },
+    "7_OptunaTPE_Flags": {
+      "statistic": 58.5,
+      "p_value": 0.0009952789670308506,
+      "delta": -0.1952,
+      "magnitude": "small",
+      "p_adj_holm": 0.002986
+    },
+    "8_RandomGrammar": {
+      "statistic": 30.0,
+      "p_value": 1.9368689602870557e-05,
+      "delta": -0.4649,
+      "magnitude": "medium",
+      "p_adj_holm": 7.7e-05
+    }
+  }
+}

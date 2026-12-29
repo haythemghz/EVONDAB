@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evondab"
+version = "0.1.0"
+description = "EvoNDAB: Counterexample-Guided Genetic Programming of Solver Policies for XOR-Rich Reduced-Round Ascon Key-Recovery"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+  {name = "Houcemeddine Hermassi", email = "houcemeddine.hermassi@enit.rnu.tn"},
+  {name = "Haythem Ghazouani", email = "haythem.ghazouani@enicar.ucar.tn"},
+]
+
+[project.scripts]
+evondab = "evondab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
