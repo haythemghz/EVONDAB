@@ -1,27 +1,34 @@
 # EVONDAB / LinCascade-GP
 
-Algebraic-structure-aware genetic programming in $\mathbb{F}_2$-lineral space for native XNF/CDXCL (`Xorricane`, `2-Xornado`) and CNF Cube-and-Conquer (`CaDiCaL 3.0.0`) cryptanalytic solving on NIST SP 800-232 Ascon-AEAD128 and published internal-state benchmarks.
+Reproducible benchmark suite, native C++17 $\mathbb{F}_2$-closure scorer, and evolutionary policy synthesis codebase for round-reduced NIST SP 800-232 Ascon-AEAD128 and published Ascon XNF/2-XNF algebraic cryptanalysis.
 
-## Key Highlights
-- **Formal $\mathbb{F}_2$-Closure (Theorem 1 & Proposition 1):** Bitpacked GF(2) row-echelon basis guaranteeing 0% linearly-redundant guesses and exact two-sided unit-lineral forcing counts (`pair_force = min(c+, c-)`) over both single variables and multi-variable XOR linerals (including implicit 2-variable XOR-bridge cuts).
-- **Exact Reproduction of All 50 Official Published Ascon Instances** (`Danner & Kreuzer, JAIR 2026`, `ascon.zip`, single-core, `T_cap = 20s`): `2-Xornado` 18/50, `Xorricane` 14/50, `CaDiCaL 3.0.0` 13/50, `Glucose 4.2` 10/50, `MapleChrono` 10/50, `CryptoMiniSat 5` 8/50.
-- **Cross-Benchmark Solver Inversion:** On exact NIST SP 800-232 AEAD128 (44 locked instances, `T_cap = 12s`), `Xorricane` (30/44, PAR-2 `7.661s`) beats `2-Xornado` (15/44, PAR-2 `18.343s`) by 2x.
-- **In-Process Verified `EvoCNF-GP` Speedup:** Identical `Solver(name="cadical300")` objects, 180k conflict budget, zero subprocess gap: `EvoCNF-GP` (`abs(is_key_var), gp_len=4, pilot=2000`) solves **44/44 (100%)** vs `CaDiCaL 3.0.0` **37/44 (84.1%)** — **7.9x lower PAR-2 (`0.5217s` vs `4.1307s`)**, two-sided Fisher exact `p = 0.0121`, break-even amortization `N* ≈ 27` instances (in-process; `33.8` vs original subprocess baseline).
-- **Honest XNF Findings & Anti-Tautology Symbolic Audit:** Active `LinCascade-GP` seeds cut `Xorricane` median conflicts by 13–41% (Seed 1 using 4.6 multi-var XOR-bridge linerals/path), while validation autonomously selects `gp_len=0, -pp no` (`30/44, 7.662s`, beating `Optuna TPE` `26/44, 9.844s`, `p_adj = 0.0030`). Anti-tautology GP-Symbolic rediscovers `~dR[14]` in 9/10 seeds with 50-key fixed-key audit (`ICC = 0.01293, VIF = 27.47x`).
+## Key Components
 
-> **Security Note:** All experiments target round-reduced configurations. Full 12-round NIST SP 800-232 Ascon-AEAD128 remains completely unbroken.
+- **Native C++17 Scorer** (`src/evondab/cpp/lincascade_scorer.cpp`): Bitpacked/sparse-sorted GF(2) row-echelon closure (value-independent homogeneous subspace invariance, 0% linearly redundant guesses), two-sided binary-lineral collapse bound (`pair_force = min(c+, c-)`), implicit 2-variable XOR-bridge synthesis, all 14 residual features, and safe GP AST evaluation (`10.4x` simulation speedup vs. Python).
+- **Python Package** (`src/evondab/`): Canonical NIST SP 800-232 Ascon-AEAD128 circuit IR exporting equisatisfiable pure CNF (exact 50-clause S-box cover verified over all 1,024 tuples), CNF-XOR, XNF-50, and quadratic 2-XNF; `Pheno-CEGIS-NSGA-II` GP engine; solver adapters (`Xorricane v0.4.2.11`, `2-Xornado`, native Linux `Kissat 4.0.2`, `CaDiCaL 3.0.0`, `Glucose 4.2`, `MapleChrono`, `CryptoMiniSat 5`); statistical rigor module (mean-PAR-2 bootstrap CIs, Wilson CIs, Holm-Bonferroni Wilcoxon, Cliff's delta).
+- **Unit Tests** (`tests/unit/test_evondab_core.py`): 11/11 passing tests covering KATs, permutation invertibility, 1,024-tuple S-box CNF, Theorem 1 non-redundancy, mean-PAR-2 CI correctness, and C++17 vs. Python exact parity.
 
-## Structure
-- `src/evondab/` — independent SP 800-232 cipher, 50-clause S-box CNF/XNF/2-XNF encoders, solver adapters, bitpacked `cascade_sim.py`, `Pheno-CEGIS-NSGA-II` GP engine, verifier, and statistical tools.
-- `experiments/` — reproducible scripts for `E1`–`E6`.
-- `benchmarks/` — manifests and metadata (official `ascon.zip` downloaded from `j-danner/Xorricane-paper`).
-- `results/raw_json/` — complete raw JSON outputs + `MANIFEST_SHA256.txt`.
-- `tests/unit/` — 9/9 unit & Theorem 1 property checks.
-- `docs/` — research questions, novelty, threat models, protocol, limitations, reproducibility.
-- `references/` — verified BibTeX (`20` DOIs/entries), literature matrix, and claim-evidence matrix.
+## Headline Verified Findings (v2.0)
 
-## Quick Start
-See [docs/reproducibility.md](docs/reproducibility.md) for isolated `.venv`, Docker images (`jdanner/xorricane:latest`, `jdanner/2xornado:latest`), and exact reproduction commands.
+| Benchmark Slice | Key Verified Result |
+|---|---|
+| Bench. A (50 pub., `T_cap=20 s`) | `2-Xornado` **18/50** > `Xorricane` 14/50 > `CaDiCaL 3.0.0` 13/50 > `Kissat 4.0.2` 11/50 > `Glucose`/`MapleChrono` 10/50 > `CMS5` 8/50 |
+| Bench. B (44 locked, `T_cap=12 s`) | `Kissat 4.0.2` **39/44** (4.04 s) > `CaDiCaL 3.0.0` 37/44 (4.18 s) > `Xorricane` 30/44 (7.67 s) > `2-Xornado` 15/44 (18.34 s) |
+| Bench. B Hard (18 inst., `T_cap=60 s`, C++17) | `Kissat 4.0.2` **14/18** (30.49 s) > `LC-Seed101-Cpp (k=8 MV)` **8/18** (66.71 s, +2 solves, `p=0.674`) > `Xorricane-Default` 6/18 (80.02 s) > `LC-Seed100`/`PairForce` 4/18 (93.36 s) > `2-Xornado` 1/18 (114.02 s) |
+| Bench. A Hard (`a in {3,4}`, `n=16`, `T_cap=60 s`) | `2-Xornado` **4/16** (91.76 s) and `Kissat 4.0.2` **4/16** (96.90 s) > `Xorricane` & `LC-Seed101-Cpp` 2/16 (105.00 s) |
+| Unified CNF-CnC Audit (44 locked, `180k` conf) | `Degree-CnC-k4` (zero GP, zero overhead) **44/44 (0.404 s, `p_adj < 1e-4`)** > `EvoCNF-GP-NoRole` 44/44 (0.495 s) > `PublicIncidence-CnC` 44/44 (0.611 s) > `EvoCNF-GP-WithKeyRole` 44/44 (0.753 s) > `RandomVar-CnC` 43.4/44 (0.882 s) > `Manual-KeyBit-CnC-Deg/Seq` 43/44 (1.601-1.641 s) |
+| Expanded E5 Audit (6 inst./regime = 42 runs) | 30/30 `CaDiCaL` SAT keys externally verified & unique; 29/30 `Xorricane` verified (3.3-8.5x faster median); 0/6 on both `NR-Tag-Only` regimes |
 
-## Citation & License
-MIT License. Authors: Houcemeddine Hermassi (ORCID `0000-0002-4681-4312`) and Haythem Ghazouani* (ORCID `0000-0002-6521-5024`). See `CITATION.cff`.
+All raw logs and SHA-256 checksums live under `results/raw_json/` and `results/MANIFEST_SHA256.txt`. Full 12-round NIST SP 800-232 Ascon-AEAD128 remains secure and unbroken.
+
+## Quick Verification
+
+```bash
+pytest tests/unit/test_evondab_core.py -v
+python scripts/run_e0_validation.py
+sha256sum -c results/MANIFEST_SHA256.txt
+```
+
+## License
+
+MIT License (see `LICENSE`). Third-party solver licenses are recorded under `third_party/licenses/`.

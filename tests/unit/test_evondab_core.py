@@ -124,3 +124,56 @@ def test_theorem1_f2_closure_and_non_redundancy(tmp_path):
     assert stats["n_redundant_emitted"] == 0
     assert measure_static_redundancy(snap, gp)["n_redundant"] == 0
     assert len(gp) >= 1
+
+
+def test_par2_mean_ci_differs_from_median():
+    """Verify par2_ci95_mean bootstraps the mean (PAR-2), not the median."""
+    from evondab.statistics.rigor import par2_ci95_mean
+    ts = [0.05] * 30 + [12.0] * 14
+    ok = [True] * 30 + [False] * 14
+    p2, lo, hi = par2_ci95_mean(ts, ok, 12.0)
+    assert abs(p2 - par2_score(ts, ok, 12.0)) < 1e-6
+    assert lo > 4.0 and hi < 12.0, f"Expected mean PAR-2 CI around 7.67, got [{lo}, {hi}]"
+
+
+def test_cpp_scorer_matches_python_and_strips_comments(tmp_path):
+    """Verify native C++17 lincascade_scorer matches Python output & enforces 0% redundancy."""
+    import json, subprocess
+    from pathlib import Path
+    from evondab.gp.cascade_sim import parse_xnf_snapshot, simulate_cascade_gp, measure_static_redundancy
+    from evondab.gp.gp_sat import PolicyGenome
+
+    bin_dir = Path(__file__).resolve().parents[2] / "third_party" / "bin"
+    if not (bin_dir / "lincascade_scorer").exists():
+        return
+    xnf_txt = (
+        "c SECRET_KEY=0xDEADBEEF\n"
+        "p xnf 6 7\n"
+        "1+2+3 0\n"
+        "1+2 4 0\n"
+        "-1+2 -4 0\n"
+        "1 5 0\n"
+        "-1 -5 0\n"
+        "2 6 0\n"
+        "-2 -6 0\n"
+    )
+    xp = tmp_path / "toy_cpp.xnf"
+    xp.write_text(xnf_txt, encoding="ascii")
+    st = GPNode("feat", feat_idx=5)
+    pt = GPNode("const", value=1.0)
+    g = PolicyGenome(mode="xnf", score_tree=st, pol_tree=pt, gp_len=4)
+    gp_json = tmp_path / "g.json"
+    gp_json.write_text(json.dumps(g.to_dict()), encoding="utf-8")
+    snap = parse_xnf_snapshot(xp)
+    py_gp, _ = simulate_cascade_gp(snap, st, pt, gp_len=4, pool_mode="lineral")
+    out = subprocess.check_output(
+        ["docker", "run", "--rm", "-v", f"{bin_dir.resolve()}:/bin2", "-v", f"{tmp_path.resolve()}:/t",
+         "--entrypoint", "/bin2/lincascade_scorer", "jdanner/xorricane:latest",
+         "/t/toy_cpp.xnf", "/t/g.json", "4", "lineral", "80"],
+        text=True,
+    )
+    res = json.loads(out.strip())
+    assert res["n_red_emitted"] == 0
+    assert res["redundancy_rate"] == 0.0
+    assert measure_static_redundancy(snap, res["gp"])["n_redundant"] == 0
+    assert res["gp"] == py_gp

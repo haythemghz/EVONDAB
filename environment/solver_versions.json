@@ -1,5 +1,7 @@
 {
   "os": "Windows-11-10.0.26200-SP0",
+  "host_cpu": "12th Gen Intel(R) Core(TM) i7-12700H (8 physical cores, 14 logical processors)",
+  "host_ram_gb": 15.7,
   "python": "3.13.2",
   "torch": "2.6.0+cu124",
   "cuda_available": true,
@@ -8,13 +10,27 @@
   "sklearn": "1.6.1",
   "xorricane": {
     "image": "jdanner/xorricane:latest",
+    "digest": "sha256:9c0c6a46cf6c82d1a38ff4aa1e9a00414e463597e14821926acbc6f8f1b3de39",
     "version": "0.4.2.11",
     "license": "GPL-3.0"
   },
   "two_xornado": {
     "image": "jdanner/2xornado:latest",
+    "digest": "sha256:6a909b4a6838df8da3b79aae2b2b0822d16661a9f7d13557efc29f579c29649f",
     "version": "official docker",
     "e0_status": "SAT"
+  },
+  "kissat": {
+    "version": "4.0.2",
+    "tag": "rel-4.0.2",
+    "commit": "f7e57764c19cf35198830575492dc9d80e872b55",
+    "license": "MIT",
+    "build_env": "jdanner/xorricane:latest (GCC 15.1.1, Linux x86_64)"
+  },
+  "cpp_scorer": {
+    "source": "src/evondab/cpp/lincascade_scorer.cpp",
+    "compiler": "g++ (GCC) 15.1.1 -O3 -std=c++17",
+    "build_env": "jdanner/xorricane:latest (Linux x86_64)"
   },
   "upstream_xorricane_paper_sha": "557e72d99bb86351b8a96d00f29db5e50c53bbd8",
   "upstream_2xornado_sha": "ec12af86f27926a447ce1e1b8d26f1a0d3ed4c34"

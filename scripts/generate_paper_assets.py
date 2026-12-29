@@ -1,20 +1,22 @@
-"""Deterministic figure & table generator for Paper 3 (LinCascade-GP / EvoNDAB).
+"""Deterministic figure & table generator for Paper 3 v2 (LinCascade-GP & CNF-CnC Audit).
 
-Reads STRICTLY from `results/raw_json/*.json` — ZERO hand-typed numbers!
+Reads STRICTLY from `results/raw_json/*.json` — ZERO hand-typed numbers, ZERO E3!
+Every PAR-2 95% bootstrap CI is strictly a CI of the MEAN penalized runtime (stat="mean").
 Emits:
   - `paper/figures/fig2_cactus_ab.pdf`
   - `paper/figures/fig3_convergence_pareto.pdf`
   - `paper/figures/fig4_features_redundancy.pdf`
-  - `paper/figures/fig5_amortization_crosssolver.pdf`
+  - `paper/figures/fig5_cnf_audit_long60.pdf`
   - `paper/figures/fig6_ablation_ood.pdf`
   - `paper/tables/tab1_e1_published_xnf.tex`
   - `paper/tables/tab2_e2b_lincascade.tex`
-  - `paper/tables/tab3_e2a_published_gp.tex`
-  - `paper/tables/tab4_e4_ablation.tex`
-  - `paper/tables/tab5_e3_symbolic.tex`
-  - `paper/tables/tab6_e5_observability.tex`
-  - `paper/tables/tab7_e6_ood_transfer.tex`
-  - `paper/tables/tab8_evolved_policies.tex`
+  - `paper/tables/tab3_e2_long_cutoff.tex`
+  - `paper/tables/tab4_e2b_cnf_audit.tex`
+  - `paper/tables/tab5_e2a_published_gp.tex`
+  - `paper/tables/tab6_e4_ablation.tex`
+  - `paper/tables/tab7_e5_observability.tex`
+  - `paper/tables/tab8_e6_ood_transfer.tex`
+  - `paper/tables/tab9_evolved_policies.tex`
 """
 
 from __future__ import annotations
@@ -37,12 +39,12 @@ TAB_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
     "font.family": "serif",
-    "font.size": 8.5,
-    "axes.titlesize": 9.5,
-    "axes.labelsize": 8.5,
-    "legend.fontsize": 7.0,
-    "xtick.labelsize": 7.5,
-    "ytick.labelsize": 7.5,
+    "font.size": 8.4,
+    "axes.titlesize": 9.3,
+    "axes.labelsize": 8.3,
+    "legend.fontsize": 6.6,
+    "xtick.labelsize": 7.3,
+    "ytick.labelsize": 7.3,
     "axes.grid": True,
     "grid.alpha": 0.28,
     "grid.linestyle": "--",
@@ -78,7 +80,7 @@ def _tex_esc(s: str) -> str:
     )
 
 
-def _fmt_p(p: float) -> str:
+def _fmt_p(p) -> str:
     if p is None:
         return "---"
     if p < 1e-4:
@@ -94,18 +96,19 @@ def _cactus_xy(cactus_list: List):
     return times, counts
 
 
-def fig2_cactus(e1: Dict, e2b: Dict) -> None:
-    fig, axes = plt.subplots(1, 2, figsize=(7.15, 2.75))
+def fig2_cactus(e1: Dict, e2b: Dict, e2_cnf: Dict) -> None:
+    fig, axes = plt.subplots(1, 2, figsize=(7.15, 2.80))
 
-    # Left: Benchmark A (50 exact published Ascon instances)
+    # Left: Benchmark A (50 published Ascon instances, incl. native Linux Kissat 4.0.2!)
     ax = axes[0]
     specs_a = [
         ("2-Xornado-2XNF", PAL["primary"], "-", 2.0),
         ("Xorricane-XNF", PAL["blue"], "-", 1.8),
         ("CaDiCaL-3.0.0-CNF", PAL["amber"], "--", 1.5),
+        ("Kissat-4.0.2-CNF", PAL["red"], "-", 1.5),
         ("Glucose-4.2-CNF", PAL["purple"], ":", 1.4),
         ("MapleChrono-CNF", PAL["slate"], "-.", 1.3),
-        ("CMS5-XCNF", PAL["red"], ":", 1.3),
+        ("CMS5-XCNF", PAL["gray"], ":", 1.3),
     ]
     for k, col, ls, lw in specs_a:
         if k in e1["summary"]:
@@ -114,33 +117,34 @@ def fig2_cactus(e1: Dict, e2b: Dict) -> None:
             ax.step(ys, xs, where="post", color=col, linestyle=ls, linewidth=lw, label=lbl)
     ax.set_xlabel("Instances solved (out of 50)")
     ax.set_ylabel("Wall-clock time (s)")
-    ax.set_title("(a) Published Benchmark A ($T_{\\mathrm{cap}}=20$ s)")
+    ax.set_title("(a) Benchmark A Re-eval ($T_{\\mathrm{cap}}=20$ s)")
     ax.set_yscale("log")
     ax.set_ylim(5e-3, 25)
-    ax.legend(loc="upper left", frameon=True, framealpha=0.92)
+    ax.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=6.1)
 
-    # Right: Benchmark B (44 locked SP 800-232 AEAD instances)
+    # Right: Benchmark B (44 locked SP 800-232 AEAD instances, UNIFIED in-process CaDiCaL + Kissat!)
     ax = axes[1]
     specs_b = [
-        ("LinCascade-GP (val-sel)", PAL["primary"], "-", 2.1),
-        ("Xorricane-Default", PAL["blue"], "--", 1.6),
-        ("OptunaTPE-Flags", PAL["amber"], "-.", 1.5),
-        ("StaticOneShot-GP", PAL["purple"], ":", 1.5),
-        ("2-Xornado-Default", PAL["teal_light"], "--", 1.4),
-        ("CaDiCaL-3.0.0-Default", PAL["red"], ":", 1.4),
+        ("Degree-CnC-k4", PAL["primary"], "-", 2.0, e2_cnf["summary"]),
+        ("EvoCNF-GP-NoRole", PAL["teal_light"], "--", 1.6, e2_cnf["summary"]),
+        ("Manual-KeyBit-CnC-Deg", PAL["purple"], "-.", 1.4, e2_cnf["summary"]),
+        ("Kissat-4.0.2-Default", PAL["red"], "-", 1.5, e2_cnf["summary"]),
+        ("CaDiCaL-3.0.0-Default", PAL["amber"], "--", 1.5, e2_cnf["summary"]),
+        ("Xorricane-Default", PAL["blue"], ":", 1.6, e2b["xnf"]["test_locked_summary"]),
+        ("2-Xornado-Default", PAL["slate"], "-.", 1.3, e2b["xnf"]["test_locked_summary"]),
     ]
-    for k, col, ls, lw in specs_b:
-        src = e2b["xnf"]["test_locked_summary"].get(k) or e2b["cnf"]["test_locked_summary"].get(k)
-        if src:
+    for k, col, ls, lw, pool in specs_b:
+        src = pool.get(k)
+        if src and src.get("cactus"):
             xs, ys = _cactus_xy(src["cactus"])
-            lbl = f"{k.replace(' (val-sel)','')} ({src['n_solved']}/44)"
+            lbl = f"{k.replace('-Default','').replace('Manual-KeyBit-CnC-Deg','KeyBit-CnC-Deg')} ({src['n_solved']}/44)"
             ax.step(ys, xs, where="post", color=col, linestyle=ls, linewidth=lw, label=lbl)
     ax.set_xlabel("Instances solved (out of 44 locked)")
     ax.set_ylabel("Total time incl. overhead (s)")
     ax.set_title("(b) Benchmark B test_locked ($T_{\\mathrm{cap}}=12$ s)")
     ax.set_yscale("log")
     ax.set_ylim(5e-3, 16)
-    ax.legend(loc="upper left", frameon=True, framealpha=0.92)
+    ax.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=6.0)
 
     fig.tight_layout(pad=0.9)
     fig.savefig(FIG_DIR / "fig2_cactus_ab.pdf", bbox_inches="tight")
@@ -149,25 +153,24 @@ def fig2_cactus(e1: Dict, e2b: Dict) -> None:
 
 def fig3_convergence_pareto(e2b: Dict) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(7.15, 2.65))
-
-    # Left: Multi-seed training PAR-2 convergence (median + IQR)
-    ax = axes[0]
     runs = e2b["xnf"]["runs"]
+    n_s = len(runs)
     gens = list(range(len(runs[0]["history"])))
     mat = np.array([[h["best_par2"] for h in r["history"]] for r in runs])
     med = np.median(mat, axis=0)
     q25, q75 = np.percentile(mat, [25, 75], axis=0)
-    n_s = e2b["n_seeds"]
+
+    ax = axes[0]
     ax.plot(gens, med, color=PAL["primary"], lw=2.0, marker="o", ms=3.5, label=f"LinCascade-GP median ({n_s} seeds)")
     ax.fill_between(gens, q25, q75, color=PAL["primary"], alpha=0.22, label="IQR (25th--75th pct.)")
     mean_mat = np.array([[h["mean_par2"] for h in r["history"]] for r in runs])
     ax.plot(gens, np.median(mean_mat, axis=0), color=PAL["slate"], lw=1.3, ls="--", label="Population median PAR-2")
     ax.set_xlabel("Evolutionary generation")
     ax.set_ylabel("Batch PAR-2 (s)")
-    ax.set_title("(a) 10-Seed Convergence (Train CEGIS Batches)")
+    ax.set_title(f"(a) {n_s}-Seed Convergence (Train CEGIS Batches)")
+    ax.set_xticks(gens)
     ax.legend(loc="best", frameon=True, framealpha=0.92)
 
-    # Right: Validation Pareto Front (PAR-2 vs AST Complexity)
     ax = axes[1]
     pts_x, pts_y = [], []
     for r in runs:
@@ -176,9 +179,10 @@ def fig3_convergence_pareto(e2b: Dict) -> None:
             pts_y.append(pf["par2"])
     ax.scatter(pts_x, pts_y, color=PAL["blue"], alpha=0.55, s=26, edgecolor="white", lw=0.4, label="Validation elites (all seeds)")
     best_r = next(r for r in runs if r["seed"] == e2b["xnf"]["best_val_seed"])
-    bx = best_r["best_genome"]["complexity"]
-    by = best_r["val_metrics"]["par2"]
-    ax.scatter([bx], [by], color=PAL["red"], marker="*", s=110, zorder=5, label=f"Selected policy (seed {best_r['seed']})")
+    seed_ord = runs.index(best_r)
+    ax.scatter([best_r["best_genome"]["complexity"]], [best_r["val_metrics"]["par2"]],
+               color=PAL["red"], marker="*", s=110, zorder=5,
+               label=f"Selected: Seed {seed_ord} (RNG {best_r['seed']})")
     ax.set_xlabel("Total AST complexity ($|T_s| + |T_p|$)")
     ax.set_ylabel("Validation PAR-2 (s)")
     ax.set_title("(b) NSGA-II Accuracy--Parsimony Trade-off")
@@ -191,23 +195,20 @@ def fig3_convergence_pareto(e2b: Dict) -> None:
 
 def fig4_features_redundancy(e2b: Dict) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(7.15, 2.75))
-
-    # Left: Feature frequency across 10 LinCascade-GP seeds
     ax = axes[0]
     ff = e2b["xnf"]["feature_frequency_10seeds"]
+    n_s = len(e2b["xnf"]["runs"])
     items = sorted(ff.items(), key=lambda x: x[1])
     names = [k for k, _ in items]
     vals = [v for _, v in items]
     colors = [PAL["primary"] if k in ("pair_force", "lin_weight", "clause_collapse_yield", "equiv_cascade_yield", "sbox_saturation", "two_hop_nl_reach") else PAL["blue"] for k in names]
     ax.barh(range(len(names)), vals, color=colors, height=0.72)
     ax.set_yticks(range(len(names)))
-    ax.set_yticklabels(names, fontsize=6.6)
-    n_s = e2b["n_seeds"]
+    ax.set_yticklabels(names, fontsize=6.5)
     ax.set_xlabel(f"Seed count using feature (out of {n_s})")
     ax.set_title("(a) Evolved Feature Selection (Bench. B)")
     ax.set_xlim(0, n_s + 0.6)
 
-    # Right: Per-seed test_locked PAR-2 distribution vs baselines
     ax = axes[1]
     seed_par2s = [r["test_locked"]["par2"] for r in e2b["xnf"]["runs"]]
     xs = np.arange(len(seed_par2s))
@@ -219,65 +220,78 @@ def fig4_features_redundancy(e2b: Dict) -> None:
     ax.axhline(tpe_p, color=PAL["amber"], ls="-.", lw=1.4, label=f"OptunaTPE ({tpe_p:.2f}s)")
     ax.axhline(st_p, color=PAL["purple"], ls=":", lw=1.4, label=f"StaticOneShot ({st_p:.2f}s)")
     ax.set_xticks(xs)
-    ax.set_xticklabels([str(i) for i in xs])
+    ax.set_xticklabels([f"S{i}" for i in xs])
     ax.set_xlabel("Independent evolutionary seed")
     ax.set_ylabel("Locked test PAR-2 (s)")
     ax.set_title("(b) Cross-Seed Variance on test_locked")
-    ax.legend(loc="best", frameon=True, framealpha=0.92, fontsize=6.4)
+    ax.legend(loc="best", frameon=True, framealpha=0.92, fontsize=6.3)
 
     fig.tight_layout(pad=0.9)
     fig.savefig(FIG_DIR / "fig4_features_redundancy.pdf", bbox_inches="tight")
     plt.close(fig)
 
 
-def fig5_amortization(e1: Dict, e2b: Dict, e2a: Dict) -> None:
-    fig, axes = plt.subplots(1, 2, figsize=(7.15, 2.65))
+def fig5_cnf_audit_long60(e2_cnf: Dict, e2_long: Dict) -> None:
+    fig, axes = plt.subplots(1, 2, figsize=(7.15, 2.80))
 
-    # Left: Benchmark B solver PAR-2 comparison bar chart w/ 95% bootstrap CI
+    # Left: E2-CNF Unified Protocol PAR-2 with MEAN bootstrap 95% CI
     ax = axes[0]
+    order = [
+        "Degree-CnC-k4",
+        "EvoCNF-GP-NoRole",
+        "PublicIncidence-CnC",
+        "EvoCNF-GP-WithKeyRole",
+        "RandomVar-CnC-k4 (5-seed)",
+        "Manual-KeyBit-CnC-Deg",
+        "Manual-KeyBit-CnC-Seq",
+        "Kissat-4.0.2-Default",
+        "CaDiCaL-3.0.0-Default",
+    ]
     rows = []
-    for lbl, src in list(e2b["xnf"]["test_locked_summary"].items())[:7]:
-        rows.append((lbl.replace(" (val-sel)", ""), src["par2"], src["par2_ci95"][-2], src["par2_ci95"][-1], PAL["primary"] if "LinCascade" in lbl else PAL["blue"]))
-    for lbl in ("CaDiCaL-3.0.0-Default", "Glucose-4.2-Default"):
-        src = e2b["cnf"]["test_locked_summary"][lbl]
-        rows.append((lbl.replace("-Default", ""), src["par2"], src["par2_ci95"][-2], src["par2_ci95"][-1], PAL["amber"]))
+    for k in order:
+        if k in e2_cnf["summary"]:
+            s = e2_cnf["summary"][k]
+            ci = s["par2_ci95_mean"]
+            col = PAL["primary"] if k == "Degree-CnC-k4" else (PAL["teal_light"] if "EvoCNF" in k else (PAL["red"] if "Kissat" in k else (PAL["amber"] if "CaDiCaL" in k else PAL["blue"])))
+            rows.append((k.replace(" (5-seed)", "").replace("-Default", ""), s["par2"], ci[0], ci[1], col, s["n_solved"]))
     ys = np.arange(len(rows))
-    ax.barh(ys, [r[1] for r in rows], color=[r[4] for r in rows], height=0.68, alpha=0.88)
+    ax.barh(ys, [r[1] for r in rows], color=[r[4] for r in rows], height=0.68, alpha=0.90)
     xerr = [[max(0.0, r[1] - r[2]) for r in rows], [max(0.0, r[3] - r[1]) for r in rows]]
-    ax.errorbar([r[1] for r in rows], ys, xerr=xerr, fmt="none", ecolor="black", elinewidth=0.9, capsize=2.2)
+    ax.errorbar([r[1] for r in rows], ys, xerr=xerr, fmt="none", ecolor="black", elinewidth=0.85, capsize=2.0)
     ax.set_yticks(ys)
-    ax.set_yticklabels([r[0] for r in rows], fontsize=6.8)
+    ax.set_yticklabels([f"{r[0]} ({r[5]}/44)" for r in rows], fontsize=6.2)
     ax.invert_yaxis()
-    ax.set_xlabel("PAR-2 on test_locked (s, med. boot. CI)")
-    ax.set_title("(a) Benchmark B Cross-Solver PAR-2")
+    ax.set_xlabel("PAR-2 (s, 95% mean boot. CI)")
+    ax.set_title("(a) Unified CNF-CnC Audit (Bench. B)")
 
-    # Right: Offline + Online amortization curve (EvoCNF-GP vs CaDiCaL 3.0.0 in-process)
+    # Right: E2-Long Part B (18 hard locked Bench B instances @ 60s, C++17 scorer!)
     ax = axes[1]
-    n_inst = np.linspace(0, 120, 300)
-    inproc = _load("e2b_inprocess_cnf_audit.json") if (RAW / "e2b_inprocess_cnf_audit.json").exists() else None
-    def_c = inproc["cadical_inproc"]["par2"] if inproc else e2b["cnf"]["test_locked_summary"]["CaDiCaL-3.0.0-Default"]["par2"]
-    gp_c = inproc["evocnf_gp_inproc"]["par2"] if inproc else e2b["cnf"]["test_locked_summary"]["EvoCNF-GP (val-sel)"]["par2"]
-    best_cr = next(r for r in e2b["cnf"]["runs"] if r["seed"] == e2b["cnf"]["best_val_seed"])
-    off_c = best_cr["offline_elapsed_s"]
-    ax.plot(n_inst, n_inst * def_c, color=PAL["amber"], ls="--", lw=1.7, label=f"CaDiCaL-3.0.0 in-proc. ({def_c:.2f}s/inst)")
-    ax.plot(n_inst, off_c + n_inst * gp_c, color=PAL["primary"], lw=2.0, label=f"EvoCNF-GP ({off_c:.0f}s + {gp_c:.2f}s/inst)")
-    if def_c > gp_c + 1e-6:
-        n_star = off_c / (def_c - gp_c)
-        ax.axvline(n_star, color=PAL["red"], ls=":", lw=1.3, label=f"Break-even $N^*\\approx{n_star:.1f}$")
-    ax.set_xlabel("Cumulative instances solved ($N$)")
-    ax.set_ylabel("Total CPU time (offline + online, s)")
-    ax.set_title("(b) Offline Amortization (EvoCNF-GP, Bench. B)")
-    ax.legend(loc="upper left", frameon=True, framealpha=0.92)
+    pb = e2_long["part_b_bench_b_hard_60s"]["summary"]
+    b_order = sorted(pb.keys(), key=lambda k: pb[k]["par2"])
+    b_rows = []
+    for k in b_order:
+        s = pb[k]
+        ci = s["par2_ci95_mean"]
+        col = PAL["primary"] if "Seed101" in k else (PAL["blue"] if "Xorricane" in k else (PAL["red"] if "Kissat" in k else PAL["slate"]))
+        b_rows.append((k.replace(" (k=8 MV)", " (MV)").replace("-Default", ""), s["par2"], ci[0], ci[1], col, s["n_solved"], s["n_instances"]))
+    ys2 = np.arange(len(b_rows))
+    ax.barh(ys2, [r[1] for r in b_rows], color=[r[4] for r in b_rows], height=0.62, alpha=0.90)
+    xerr2 = [[max(0.0, r[1] - r[2]) for r in b_rows], [max(0.0, r[3] - r[1]) for r in b_rows]]
+    ax.errorbar([r[1] for r in b_rows], ys2, xerr=xerr2, fmt="none", ecolor="black", elinewidth=0.85, capsize=2.0)
+    ax.set_yticks(ys2)
+    ax.set_yticklabels([f"{r[0]} ({r[5]}/{r[6]})" for r in b_rows], fontsize=6.4)
+    ax.invert_yaxis()
+    ax.set_xlabel("PAR-2 (s, 95% mean boot. CI)")
+    ax.set_title("(b) Hard Bench. B ($T_{\\mathrm{cap}}=60$ s, C++ Scorer)")
 
     fig.tight_layout(pad=0.9)
-    fig.savefig(FIG_DIR / "fig5_amortization_crosssolver.pdf", bbox_inches="tight")
+    fig.savefig(FIG_DIR / "fig5_cnf_audit_long60.pdf", bbox_inches="tight")
     plt.close(fig)
 
 
 def fig6_ablation_ood(e4: Dict, e6: Dict) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(7.15, 2.7))
 
-    # Left: 8-variant ablation PAR-2 with 95% bootstrap CI
     ax = axes[0]
     pretty = {
         "1_Base_Xorricane": "Base Xorricane",
@@ -292,18 +306,17 @@ def fig6_ablation_ood(e4: Dict, e6: Dict) -> None:
     vs = list(e4["variants"].items())
     ys = np.arange(len(vs))
     means = [v["par2"] for _, v in vs]
-    errs_lo = [max(0.0, v["par2"] - v["par2_ci95"][-2]) for _, v in vs]
-    errs_hi = [max(0.0, v["par2_ci95"][-1] - v["par2"]) for _, v in vs]
+    errs_lo = [max(0.0, v["par2"] - v["par2_ci95_mean"][0]) for _, v in vs]
+    errs_hi = [max(0.0, v["par2_ci95_mean"][1] - v["par2"]) for _, v in vs]
     cols = [PAL["primary"] if "LinCascade" in k else (PAL["blue"] if "Base" in k else PAL["slate"]) for k, _ in vs]
     ax.barh(ys, means, color=cols, height=0.68, alpha=0.88)
     ax.errorbar(means, ys, xerr=[errs_lo, errs_hi], fmt="none", ecolor="black", elinewidth=0.85, capsize=2.0)
     ax.set_yticks(ys)
-    ax.set_yticklabels([pretty.get(k, k) for k, _ in vs], fontsize=6.7)
+    ax.set_yticklabels([pretty.get(k, k) for k, _ in vs], fontsize=6.6)
     ax.invert_yaxis()
-    ax.set_xlabel("Locked test PAR-2 (s, med. boot. CI)")
+    ax.set_xlabel("Locked test PAR-2 (s, 95% mean boot. CI)")
     ax.set_title("(a) 8-Variant Comparative Matrix (E4)")
 
-    # Right: Zero-shot OOD transfer (Bench B -> Bench A 50 & Bench C 18)
     ax = axes[1]
     ba_key = "benchmark_a_published_20" if "benchmark_a_published_20" in e6 else "benchmark_a_published_50"
     ba_lbl = "Bench. A\n(20 locked)" if "20" in ba_key else "Bench. A\n(50 pub. inst)"
@@ -329,8 +342,8 @@ def fig6_ablation_ood(e4: Dict, e6: Dict) -> None:
     plt.close(fig)
 
 
-def write_tables(e1, e2b, e2a, e3, e4, e5, e6) -> None:
-    # Table 1: E1 Exact 50-instance published Ascon suite
+def write_tables(e1, e2b, e2a, e2_long, e2_cnf, e4, e5, e6) -> None:
+    # Table 1: E1 Re-evaluation under uniform 20-s cutoff (incl. Kissat 4.0.2!)
     pub = ROOT / "benchmarks" / "published_xnf_ascon"
     a_map = {}
     for f in pub.glob("*.xnf"):
@@ -340,37 +353,39 @@ def write_tables(e1, e2b, e2a, e3, e4, e5, e6) -> None:
     lines = [
         "\\begin{table}[t]",
         "\\centering",
-        "\\caption{Exact Reproduction on All 50 Official Published Ascon Instances (Danner \\& Kreuzer, JAIR 2026~\\cite{danner2026xorricane}), Single-Core, $T_{\\mathrm{cap}}=20$\\,s.}",
+        "\\caption{Re-evaluation of the 50 Published Ascon Instances (Danner \\& Kreuzer, JAIR 2026~\\cite{danner2026xorricane}) Under a Uniform 20\\,s Single-Core Cutoff (Original JAIR Cutoff: 1,000\\,s, 29/50 for \\texttt{2-Xornado}). PAR-2 CIs Are 95\\% Mean Bootstrap Intervals.}",
         "\\label{tab:e1_published}",
         "\\resizebox{\\columnwidth}{!}{%",
         "\\begin{tabular}{lccccc}",
         "\\toprule",
-        "Solver (Format) & $a{=}2$ & $a{=}3$ & $a{=}4$ & Total & PAR-2 (s) / Med.\\ (s) \\\\",
+        "Solver (Format) & $a{=}2$ & $a{=}3$ & $a{=}4$ & Total & PAR-2 [CI] / Med.\\ (s) \\\\",
         "\\midrule",
     ]
-    for s in ("2-Xornado-2XNF", "Xorricane-XNF", "Xorricane-2XNF", "CaDiCaL-3.0.0-CNF", "Glucose-4.2-CNF", "MapleChrono-CNF", "CMS5-XCNF"):
+    for s in ("2-Xornado-2XNF", "Xorricane-XNF", "Xorricane-2XNF", "CaDiCaL-3.0.0-CNF", "Kissat-4.0.2-CNF", "Glucose-4.2-CNF", "MapleChrono-CNF", "CMS5-XCNF"):
+        if s not in e1["summary"]:
+            continue
         sm = e1["summary"][s]
         by_a = {2: 0, 3: 0, 4: 0}
         for r in e1["per_instance"][s]:
             if r["status"] == "SAT":
                 by_a[a_map[r["stem"]]] += 1
-        med = sm["time_stats_solved"]["median"]
-        med_s = f"{med:.4f}" if med is not None else "---"
-        lines.append(f"{_tex_esc(s)} & {by_a[2]}/10 & {by_a[3]}/20 & {by_a[4]}/20 & {sm['n_solved']}/50 & {sm['par2']:.3f} / {med_s} \\\\")
+        med = sm.get("median_solved_s")
+        med_s = f"{med:.3f}" if med is not None else "---"
+        ci = sm["par2_ci95_mean"]
+        lines.append(f"{_tex_esc(s)} & {by_a[2]}/10 & {by_a[3]}/20 & {by_a[4]}/20 & {sm['n_solved']}/50 & {sm['par2']:.2f} [{ci[0]:.1f},{ci[1]:.1f}] / {med_s} \\\\")
     lines += ["\\bottomrule", "\\end{tabular}}", "\\end{table}"]
     (TAB_DIR / "tab1_e1_published_xnf.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Table 2: E2-B Benchmark B (44 locked instances)
-    inproc = _load("e2b_inprocess_cnf_audit.json") if (RAW / "e2b_inprocess_cnf_audit.json").exists() else None
+    # Table 2: E2-B XNF results on Bench B (44 locked @ 12s, mean PAR-2 CI + separate median solved!)
     lines = [
         "\\begin{table*}[t]",
         "\\centering",
-        "\\caption{Benchmark~B Key-Disjoint \\texttt{test\\_locked} Results (44 Instances, Single-Core, $T_{\\mathrm{cap}}=12$\\,s). All Learned Policies Include Full Feature-Extraction, Cascade-Simulation, and Inference Overhead. Bottom Block Reports an Exact In-Process Re-Verification (Identical 180k Conflict Budget, Zero Subprocess IPC Gap).}",
+        "\\caption{E2-B Native XNF/CDXCL Results on Benchmark~B \\texttt{test\\_locked} (44 Instances, Single-Core, $T_{\\mathrm{cap}}=12$\\,s, Python Scorer). All PAR-2 CIs Are 95\\% Bootstrap Intervals of the Mean Penalized Runtime; Median Solved Time Is Reported Separately.}",
         "\\label{tab:e2b_lincascade}",
         "\\resizebox{\\textwidth}{!}{%",
-        "\\begin{tabular}{lccccccc}",
+        "\\begin{tabular}{lcccccccc}",
         "\\toprule",
-        "Method / Solver & Solved & PAR-2 (s) [Med.\\ Boot.\\ CI] & Med.\\ Confl. & Ovh.\\ (s) & $p_{\\mathrm{adj}}$ vs.\\ LC & Cliff's $\\delta$ & Multi / Red.\\ \\\\",
+        "Method / Solver & Solved & PAR-2 (s) [95\\% Mean CI] & Med.\\ Sol.\\ (s) & Med.\\ Confl. & Ovh.\\ (s) & $p_{\\mathrm{adj}}$ vs.\\ LC & Cliff's $\\delta$ & Multi / Red.\\ \\\\",
         "\\midrule",
     ]
     st_map = e2b["xnf"]["wilcoxon_lincascade_vs_baselines"]
@@ -379,46 +394,110 @@ def write_tables(e1, e2b, e2a, e3, e4, e5, e6) -> None:
         pa = _fmt_p(st.get("p_adj_holm")) if k in st_map else "---"
         cd = f"{st['delta']:.3f}" if "delta" in st else "---"
         mc = f"{int(sm['med_conflicts'])}" if sm["med_conflicts"] is not None and sm["med_conflicts"] >= 0 else "---"
-        lines.append(f"{_tex_esc(k)} & {sm['n_solved']}/44 & {sm['par2']:.3f} [{sm['par2_ci95'][-2]:.2f}, {sm['par2_ci95'][-1]:.2f}] & {mc} & {sm['mean_overhead_s']:.3f} & {pa} & {cd} & {sm['mean_n_multi']:.1f} / {sm['mean_redundancy']*100:.0f}\\% \\\\")
-    lines.append("\\midrule")
-    for k in ("EvoCNF-GP (val-sel)", "CaDiCaL-3.0.0-Default", "Glucose-4.2-Default", "MapleChrono-Default"):
-        sm = e2b["cnf"]["test_locked_summary"][k]
-        mc = f"{int(sm['med_conflicts'])}" if sm["med_conflicts"] is not None and sm["med_conflicts"] >= 0 else "---"
-        lines.append(f"{_tex_esc(k)} & {sm['n_solved']}/44 & {sm['par2']:.3f} [{sm['par2_ci95'][-2]:.2f}, {sm['par2_ci95'][-1]:.2f}] & {mc} & {sm['mean_overhead_s']:.3f} & --- & --- & --- \\\\")
-    if inproc:
-        lines.append("\\midrule")
-        ci_c = inproc["cadical_inproc"]
-        ci_g = inproc["evocnf_gp_inproc"]
-        fp = inproc.get("fisher_exact_solve_rate_p", 1.0)
-        wp = inproc["wilcoxon_evocnf_vs_cadical_inproc"]["p_value"]
-        lines.append(f"CaDiCaL-3.0.0 (in-proc., 180k) & {ci_c['n_solved']}/44 & {ci_c['par2']:.3f} & {int(ci_c['med_conflicts'])} & 0.000 & --- & --- & --- \\\\")
-        lines.append(f"\\textsc{{EvoCNF-GP}} (in-proc., 180k) & {ci_g['n_solved']}/44 & {ci_g['par2']:.3f} & {int(ci_g['med_conflicts'])} & 0.150 & {fp:.4f}\\textsuperscript{{F}} / {wp:.3f}\\textsuperscript{{W}} & {inproc['wilcoxon_evocnf_vs_cadical_inproc']['delta']:.3f} & --- \\\\")
-    lines += ["\\bottomrule", "\\multicolumn{8}{l}{\\scriptsize \\textsuperscript{F}Two-sided Fisher's exact test on solve rate (44/44 vs.\\ 37/44); \\textsuperscript{W}paired two-sided Wilcoxon signed-rank test on penalized runtimes.} \\\\", "\\end{tabular}}", "\\end{table*}"]
+        ms = f"{sm['median_solved_s']:.3f}" if sm.get("median_solved_s") is not None else "---"
+        ci = sm["par2_ci95_mean"]
+        lines.append(f"{_tex_esc(k)} & {sm['n_solved']}/44 & {sm['par2']:.3f} [{ci[0]:.2f}, {ci[1]:.2f}] & {ms} & {mc} & {sm['mean_overhead_s']:.3f} & {pa} & {cd} & {sm['mean_n_multi']:.1f} / {sm['mean_redundancy']*100:.0f}\\% \\\\")
+    lines += ["\\bottomrule", "\\end{tabular}}", "\\end{table*}"]
     (TAB_DIR / "tab2_e2b_lincascade.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Table 3: E2-A Published Benchmark A (20 locked instances)
+    # Table 3: E2-Long (C++17 scorer 44@12s + hard Bench B @60s + hard Bench A @60s)
+    lines = [
+        "\\begin{table*}[t]",
+        "\\centering",
+        "\\caption{E2-Long Evaluation Using the Native C++17 \\textsc{LinCascade} Scorer (3 Disjoint Pinned Cores, Single-Core per Solver). Part~A: Full Benchmark~B (44 inst., $T_{\\mathrm{cap}}=12$\\,s). Part~B: Hard Benchmark~B (18 inst., $T_{\\mathrm{cap}}=60$\\,s). Part~C: Hard Benchmark~A ($a\\in\\{3,4\\}$, $T_{\\mathrm{cap}}=60$\\,s).}",
+        "\\label{tab:e2_long_cutoff}",
+        "\\resizebox{\\textwidth}{!}{%",
+        "\\begin{tabular}{llccccccc}",
+        "\\toprule",
+        "Slice ($T_{\\mathrm{cap}}$) & Solver / Policy & Solved & PAR-2 (s) [95\\% Mean CI] & Med.\\ Sol.\\ (s) & Med.\\ Confl. & C++ Ovh.\\ (ms) & $p_{\\mathrm{adj}}$ / $p_{\\mathrm{F}}$ & Multi \\\\",
+        "\\midrule",
+    ]
+    for sl_lbl, blk in (
+        ("Bench.~B, 44 (12\\,s)", e2_long["part_a_bench_b_44_12s"]),
+        ("Bench.~B hard, 18 (60\\,s)", e2_long["part_b_bench_b_hard_60s"]),
+        (f"Bench.~A hard, {e2_long['part_c_bench_a_hard_60s']['n_instances']} (60\\,s)", e2_long["part_c_bench_a_hard_60s"]),
+    ):
+        stm = blk["stats_vs_xorricane_default"]
+        first = True
+        for k, s in blk["summary"].items():
+            ci = s["par2_ci95_mean"]
+            ms = f"{s['median_solved_s']:.3f}" if s.get("median_solved_s") is not None else "---"
+            mc = f"{int(round(s['med_conflicts']))}" if s.get("med_conflicts") is not None else "---"
+            pcol = f"{_fmt_p(stm[k]['p_adj_holm'])} / {stm[k]['fisher_p']:.3f}" if k in stm else "---"
+            sl_txt = sl_lbl if first else ""
+            first = False
+            lines.append(f"{sl_txt} & {_tex_esc(k)} & {s['n_solved']}/{s['n_instances']} & {s['par2']:.2f} [{ci[0]:.2f}, {ci[1]:.2f}] & {ms} & {mc} & {s['mean_cpp_ovh_ms']:.1f} & {pcol} & {s['mean_n_multi']:.1f} \\\\")
+        lines.append("\\midrule")
+    lines[-1] = "\\bottomrule"
+    lines += ["\\multicolumn{9}{l}{\\scriptsize $p_{\\mathrm{adj}}$: Holm--Bonferroni-adjusted paired Wilcoxon vs.\\ \\texttt{Xorricane-Default} within slice; $p_{\\mathrm{F}}$: two-sided Fisher's exact test on solve rate.} \\\\", "\\end{tabular}}", "\\end{table*}"]
+    (TAB_DIR / "tab3_e2_long_cutoff.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # Table 4: E2-CNF Unified Protocol Rigorous Audit
+    lines = [
+        "\\begin{table*}[t]",
+        "\\centering",
+        "\\caption{Unified Pure-CNF Cube-and-Conquer Audit on Benchmark~B \\texttt{test\\_locked} (44 Instances, Single In-Process \\texttt{CaDiCaL~3.0.0} Protocol, 180k Conflict Budget, $T_{\\mathrm{cap}}=12$\\,s, Plus Native Linux \\texttt{Kissat~4.0.2}).}",
+        "\\label{tab:e2b_cnf_audit}",
+        "\\resizebox{\\textwidth}{!}{%",
+        "\\begin{tabular}{lccccccc}",
+        "\\toprule",
+        "Method (Splitting Rule) & Solved & PAR-2 (s) [95\\% Mean CI] & Med.\\ Sol.\\ (s) & Ovh.\\ (s) & $p_{\\mathrm{F}}$ vs.\\ C300 & $p_{\\mathrm{adj}}$ vs.\\ C300 & $N^*$ Med.\\ [Range] \\\\",
+        "\\midrule",
+    ]
+    c_order = [
+        "Degree-CnC-k4",
+        "EvoCNF-GP-NoRole",
+        "PublicIncidence-CnC",
+        "EvoCNF-GP-WithKeyRole",
+        "RandomVar-CnC-k4 (5-seed)",
+        "Manual-KeyBit-CnC-Deg",
+        "Manual-KeyBit-CnC-Seq",
+        "Kissat-4.0.2-Default",
+        "CaDiCaL-3.0.0-Default",
+    ]
+    sd_map = e2_cnf["stats_vs_cadical_default"]
+    for k in c_order:
+        if k not in e2_cnf["summary"]:
+            continue
+        s = e2_cnf["summary"][k]
+        ci = s["par2_ci95_mean"]
+        ms = f"{s['median_solved_s']:.3f}" if s.get("median_solved_s") is not None else "---"
+        pf = f"{sd_map[k]['fisher_p']:.4f}" if k in sd_map else "---"
+        pa = _fmt_p(sd_map[k]["p_adj_holm"]) if k in sd_map else "---"
+        if k in e2_cnf["gp_runs"]:
+            gr = e2_cnf["gp_runs"][k]
+            ns_txt = f"{gr['n_star_median']:.1f} [{gr['n_star_range'][0]:.1f}, {gr['n_star_range'][1]:.1f}]"
+        else:
+            ns_txt = "0 (no GP)" if "CnC" in k else "---"
+        sol_txt = f"{s['n_solved']:.1f}/44" if isinstance(s["n_solved"], float) else f"{s['n_solved']}/44"
+        lines.append(f"{_tex_esc(k)} & {sol_txt} & {s['par2']:.4f} [{ci[0]:.2f}, {ci[1]:.2f}] & {ms} & {s['mean_overhead_s']:.3f} & {pf} & {pa} & {ns_txt} \\\\")
+    lines += ["\\bottomrule", "\\multicolumn{8}{l}{\\scriptsize \\texttt{Manual-KeyBit-CnC} splits strictly on unknown key bits (vars $1\\text{--}128$ not unit-fixed); \\texttt{Degree-CnC-k4} splits on the 4 highest-degree formula variables ($k=4$, pilot 2,000, zero overhead).} \\\\", "\\end{tabular}}", "\\end{table*}"]
+    (TAB_DIR / "tab4_e2b_cnf_audit.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # Table 5: E2-A Published Benchmark A (20 locked instances)
     lines = [
         "\\begin{table}[t]",
         "\\centering",
-        "\\caption{E2-A on Stratified Locked Split of Published Benchmark~A (20 Instances, $T_{\\mathrm{cap}}=20$\\,s, Pure Algebraic Features, Zero Role Tag).}",
+        "\\caption{E2-A on Stratified Locked Split of Published Benchmark~A (20 Instances, $T_{\\mathrm{cap}}=20$\\,s, Pure Algebraic Features, Zero Role Tag; 95\\% Mean Bootstrap CIs).}",
         "\\label{tab:e2a_published_gp}",
         "\\resizebox{\\columnwidth}{!}{%",
         "\\begin{tabular}{lcccc}",
         "\\toprule",
-        "Method & Solved & PAR-2 (s) [95\\% CI] & Med.\\ Confl. & Ovh.\\ (s) \\\\",
+        "Method & Solved & PAR-2 (s) [95\\% Mean CI] & Med.\\ Confl. & Ovh.\\ (s) \\\\",
         "\\midrule",
     ]
     for k, sm in e2a["summary"].items():
         mc = f"{int(sm['med_conflicts'])}" if sm["med_conflicts"] is not None and sm["med_conflicts"] >= 0 else "---"
-        lines.append(f"{_tex_esc(k)} & {sm['n_solved']}/20 & {sm['par2']:.3f} [{sm['par2_ci95'][-2]:.2f}, {sm['par2_ci95'][-1]:.2f}] & {mc} & {sm['mean_overhead_s']:.3f} \\\\")
+        ci = sm["par2_ci95_mean"]
+        lines.append(f"{_tex_esc(k)} & {sm['n_solved']}/20 & {sm['par2']:.3f} [{ci[0]:.2f}, {ci[1]:.2f}] & {mc} & {sm['mean_overhead_s']:.3f} \\\\")
     lines += ["\\bottomrule", "\\end{tabular}}", "\\end{table}"]
-    (TAB_DIR / "tab3_e2a_published_gp.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (TAB_DIR / "tab5_e2a_published_gp.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Table 4: E4 8-variant ablation
+    # Table 6: E4 8-variant ablation
     lines = [
         "\\begin{table}[t]",
         "\\centering",
-        "\\caption{E4 Eight-Variant Comparative Matrix on Identical Benchmark~B \\texttt{test\\_locked} Instances (44 Instances, $T_{\\mathrm{cap}}=12$\\,s), Comparing Active Lineral Paths, Validation-Selected Policy, and Equal-Budget Baselines.}",
+        "\\caption{E4 Eight-Variant Comparative Matrix on Benchmark~B \\texttt{test\\_locked} (44 Instances, $T_{\\mathrm{cap}}=12$\\,s, Python Scorer).}",
         "\\label{tab:e4_ablation}",
         "\\resizebox{\\columnwidth}{!}{%",
         "\\begin{tabular}{lccccc}",
@@ -431,50 +510,32 @@ def write_tables(e1, e2b, e2a, e3, e4, e5, e6) -> None:
         pa = _fmt_p(ws[k]["p_adj_holm"]) if k in ws else "---"
         lines.append(f"{_tex_esc(k)} & {v['n_solved']}/44 & {v['par2']:.3f} & {pa} & {v['mean_n_multi']:.1f} & {v['mean_overhead_s']:.3f} \\\\")
     lines += ["\\bottomrule", "\\end{tabular}}", "\\end{table}"]
-    (TAB_DIR / "tab4_e4_ablation.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (TAB_DIR / "tab6_e4_ablation.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Table 5: E3 Symbolic Distinguisher + 50-key audit
-    b = e3["baselines"]
-    fk = e3["fixed_key_audit_50keys"]
+    # Table 7: Expanded E5 observability audit (6 inst/regime = 42 runs!)
+    reg_dict = e5.get("regimes", e5.get("configs", {}))
     lines = [
         "\\begin{table}[t]",
         "\\centering",
-        "\\caption{E3 Anti-Tautology GP-Symbolic Discovery on 4-Round Rate-Only NIST SP~800-232 Ascon (Lane~63, 10 Seeds) and 50-Key Fixed-Key Audit.}",
-        "\\label{tab:e3_symbolic}",
-        "\\resizebox{\\columnwidth}{!}{%",
-        "\\begin{tabular}{lcccc}",
-        "\\toprule",
-        "Distinguisher & Expr./Params & Bal.\\ Acc. & AUC & 50-Key Audit \\\\",
-        "\\midrule",
-        f"DetBit[{b['DetBit']['bit_idx']}] & 1 bit & {b['DetBit']['bal_acc']:.4f} & {b['DetBit']['auc']:.4f} & mean {fk['detbit_auc']['mean']:.4f} \\\\",
-        f"ClassicalLinearLLR & 128 weights & {b['ClassicalLinearLLR']['acc']:.4f} & {b['ClassicalLinearLLR']['auc']:.4f} & mean {fk['linearllr_auc']['mean']:.4f} \\\\",
-        f"GP-Symbolic (val-sel) & \\texttt{{{_tex_esc(e3['best_val_expr'])}}} & {e3['test_acc_stats']['median']:.4f} & {e3['test_auc_stats']['median']:.4f} & ICC={fk['gp_icc1']:.4f} \\\\",
-        "\\bottomrule",
-        "\\multicolumn{5}{l}{\\scriptsize 50-key audit: VIF $= " + f"{fk['gp_vif']:.2f}" + "\\times$, $N_{\\mathrm{eff}} = " + f"{fk['gp_n_eff_per_key']:.1f}$/2048, class \\texttt{00} AUC $= " + f"{fk['by_key_class_lane63']['00']['mean_auc']:.4f}" + "$.} \\\\",
-        "\\end{tabular}}", "\\end{table}",
-    ]
-    (TAB_DIR / "tab5_e3_symbolic.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-    # Table 6: E5 Key-recovery observability audit
-    lines = [
-        "\\begin{table}[t]",
-        "\\centering",
-        f"\\caption{{E5 Separated Observability Audit ($T_{{\\mathrm{{cap}}}}={e5['t_cap_s']}$\\,s, External SP~800-232 Re-Encryption Verified for 100\\% of SAT Models).}}",
+        f"\\caption{{E5 Expanded Observability Audit ({e5.get('n_per_regime', 6)} Inst./Regime, $T_{{\\mathrm{{cap}}}}={e5['t_cap_s']}$\\,s, External SP~800-232 Re-Encryption Verified on 100\\% of SAT Models).}}",
         "\\label{tab:e5_observability}",
         "\\resizebox{\\columnwidth}{!}{%",
         "\\begin{tabular}{lcccc}",
         "\\toprule",
-        "Config / Threat & C300 Verif.\\ (Uniq.) & C300 PAR-2 & Xorr.\\ Solved & Xorr.\\ PAR-2 \\\\",
+        "Config / Threat & C300 Ver.\\ (Uniq.) & C300 Med.\\ (s) & Xorr.\\ Ver. & Xorr.\\ Med.\\ (s) \\\\",
         "\\midrule",
     ]
-    for cname, r in e5["configs"].items():
+    for cname, r in reg_dict.items():
         c = r["cadical300"]
         x = r["xorricane_xnf"]
-        lines.append(f"{_tex_esc(cname)} & {c['verified']}/{r['n_instances']} ({c['unique_confirmed']}) & {c['par2']:.3f} & {x['solved']}/{r['n_instances']} & {x['par2']:.3f} \\\\")
+        cm = f"{c['median_solved_s']:.3f}" if c.get("median_solved_s") is not None else "---"
+        xm = f"{x['median_solved_s']:.3f}" if x.get("median_solved_s") is not None else "---"
+        xv = x.get("verified", x["solved"])
+        lines.append(f"{_tex_esc(cname)} & {c['verified']}/{r['n_instances']} ({c['unique_confirmed']}) & {cm} & {xv}/{r['n_instances']} & {xm} \\\\")
     lines += ["\\bottomrule", "\\end{tabular}}", "\\end{table}"]
-    (TAB_DIR / "tab6_e5_observability.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (TAB_DIR / "tab7_e5_observability.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Table 7: E6 OOD zero-shot transfer
+    # Table 8: E6 OOD zero-shot transfer (with explicit p_act definition!)
     ba_key = "benchmark_a_published_20" if "benchmark_a_published_20" in e6 else "benchmark_a_published_50"
     ba = e6[ba_key]
     bc = e6["benchmark_c_synthetic_18"]
@@ -491,52 +552,64 @@ def write_tables(e1, e2b, e2a, e3, e4, e5, e6) -> None:
         "\\midrule",
         f"Bench.~A ({na} locked) & {ba['default']['solved']}/{na} ({ba['default']['par2']:.2f}) & {ba['lincascade_gp_zeroshot']['solved']}/{na} ({ba['lincascade_gp_zeroshot']['par2']:.2f}) & {ba['active_multivar_zeroshot']['solved']}/{na} ({ba['active_multivar_zeroshot']['par2']:.2f}) & {_fmt_p(ba['wilcoxon_active_vs_default']['p_value'])} \\\\",
         f"Bench.~C (18 synth.) & {bc['default']['solved']}/18 ({bc['default']['par2']:.2f}) & {bc['lincascade_gp_zeroshot']['solved']}/18 ({bc['lincascade_gp_zeroshot']['par2']:.2f}) & {bc['active_multivar_zeroshot']['solved']}/18 ({bc['active_multivar_zeroshot']['par2']:.2f}) & {_fmt_p(bc['wilcoxon_active_vs_default']['p_value'])} \\\\",
-        "\\bottomrule", "\\end{tabular}}", "\\end{table}",
+        "\\bottomrule",
+        "\\multicolumn{5}{l}{\\scriptsize $p_{\\mathrm{act}}$: two-sided paired Wilcoxon $p$-value comparing Active MV zero-shot vs.\\ Default.} \\\\",
+        "\\end{tabular}}", "\\end{table}",
     ]
-    (TAB_DIR / "tab7_e6_ood_transfer.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (TAB_DIR / "tab8_e6_ood_transfer.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Table 8: Exact evolved symbolic policies verbatim
+    # Table 9: Exact evolved symbolic policies — BOTH T_s AND T_p verbatim!
     gb = e2b["xnf"]["best_genome"]
+    gs101 = next(r for r in e2b["xnf"]["runs"] if r["seed"] == 101)["best_genome"]
     ga = e2a["best_xorr_genome"]
     go = e2a["best_xorn_genome"]
-    gc = e2b["cnf"]["best_genome"]
-    fb = _tex_esc(f"-dh {gb['dh']} -pp {gb['pp']} -ip {gb['ip']} -po {gb['po']} -rh {gb['rh']}")
-    fa = _tex_esc(f"-dh {ga['dh']} -pp {ga['pp']} -ip {ga['ip']} -po {ga['po']} -rh {ga['rh']}")
-    fo = _tex_esc(f"-dh {go['xorn_dh']} -pp {go['xorn_pp']} -fls {go['xorn_fls']}")
+    gc_nr = e2_cnf["gp_runs"]["EvoCNF-GP-NoRole"]["best_genome"]
+    gc_kr = e2_cnf["gp_runs"]["EvoCNF-GP-WithKeyRole"]["best_genome"]
+    def _wrap_expr(s: str) -> str:
+        return _tex_esc(s).replace("(", "(\\allowbreak{}")
+
+    def _row(lbl, g, flags_str):
+        ts = _wrap_expr(g["score_expr"])
+        tp = _wrap_expr(g["pol_expr"])
+        return f"{lbl} & {g['gp_len']} & \\raggedright\\texttt{{\\scriptsize {ts}}} & \\raggedright\\arraybackslash\\texttt{{\\scriptsize {tp}}} & \\scriptsize \\texttt{{{_tex_esc(flags_str)}}} \\\\"
     lines = [
         "\\begin{table*}[t]",
         "\\centering",
-        "\\caption{Verbatim Symbolic Scoring Expressions and Control Parameters of the Validation-Selected Evolved Policies.}",
+        "\\caption{Verbatim Scoring ($T_s$) and Polarity ($T_p$) Expression Trees of Validation-Selected and Active Evolved Policies. When $k=0$, $T_s$ and $T_p$ Are Unused (Neutral Introns); Selection Acts Solely Through Solver Flags.}",
         "\\label{tab:evolved_policies}",
-        "\\begin{tabular}{llp{7.2cm}l}",
+        "\\resizebox{\\textwidth}{!}{%",
+        "\\begin{tabular}{lcp{3.5cm}p{4.7cm}l}",
         "\\toprule",
-        "Policy (Benchmark) & $k$ & Evolved Scoring Tree $T_s$ (Verbatim) & Solver Flags \\\\",
+        "Policy (Suite, Seed) & $k$ & Scoring Tree $T_s$ (Verbatim) & Polarity Tree $T_p$ (Verbatim) & Control Flags / Pilot \\\\",
         "\\midrule",
-        f"\\textsc{{LinCascade-GP}} (B) & {gb['gp_len']} & \\texttt{{\\scriptsize {_tex_esc(gb['score_expr'])}}} & \\scriptsize \\texttt{{{fb}}} \\\\",
-        f"\\textsc{{LinCascade-GP}} (A) & {ga['gp_len']} & \\texttt{{\\scriptsize {_tex_esc(ga['score_expr'])}}} & \\scriptsize \\texttt{{{fa}}} \\\\",
-        f"\\textsc{{ReLin-GP}} (2-Xornado, A) & {go['gp_len']} & \\texttt{{\\scriptsize {_tex_esc(go['score_expr'])}}} & \\scriptsize \\texttt{{{fo}}} \\\\",
-        f"\\textsc{{EvoCNF-GP}} (CaDiCaL, B) & {gc['gp_len']} & \\texttt{{\\scriptsize {_tex_esc(gc['score_expr'])}}} & \\scriptsize pilot={gc['pilot_budget']} \\\\",
-        "\\bottomrule", "\\end{tabular}", "\\end{table*}",
+        _row("\\textsc{LinCascade-GP} (B, S4 / RNG 104)", gb, f"-dh {gb['dh']} -pp {gb['pp']} -ip {gb['ip']} -po {gb['po']} -rh {gb['rh']}"),
+        _row("\\textsc{LinCascade-GP} (B, S1 / RNG 101, MV)", gs101, f"-dh {gs101['dh']} -pp {gs101['pp']} -ip {gs101['ip']} -po {gs101['po']} -rh {gs101['rh']}"),
+        _row("\\textsc{LinCascade-GP} (A, val-sel)", ga, f"-dh {ga['dh']} -pp {ga['pp']} -ip {ga['ip']} -po {ga['po']} -rh {ga['rh']}"),
+        _row("\\textsc{ReLin-GP} (2-Xornado, A)", go, f"-dh {go['xorn_dh']} -pp {go['xorn_pp']} -fls {go['xorn_fls']}"),
+        _row("\\textsc{EvoCNF-GP-NoRole} (B, RNG 501)", gc_nr, f"pilot={gc_nr['pilot_budget']}"),
+        _row("\\textsc{EvoCNF-GP-WithKeyRole} (B, RNG 602)", gc_kr, f"pilot={gc_kr['pilot_budget']}"),
+        "\\bottomrule", "\\end{tabular}}", "\\end{table*}",
     ]
-    (TAB_DIR / "tab8_evolved_policies.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (TAB_DIR / "tab9_evolved_policies.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main() -> None:
     e1 = _load("e1_published_xnf.json")
     e2b = _load("e2_gp_sat.json")
     e2a = _load("e2_benchmark_a.json")
-    e3 = _load("e3_gp_symbolic.json")
+    e2_long = _load("e2_long_cutoff.json")
+    e2_cnf = _load("e2b_cnf_rigorous_audit.json")
     e4 = _load("e4_coevolution_ablation.json")
     e5 = _load("e5_key_recovery.json")
     e6 = _load("e6_generalization.json")
 
-    fig2_cactus(e1, e2b)
+    fig2_cactus(e1, e2b, e2_cnf)
     fig3_convergence_pareto(e2b)
     fig4_features_redundancy(e2b)
-    fig5_amortization(e1, e2b, e2a)
+    fig5_cnf_audit_long60(e2_cnf, e2_long)
     fig6_ablation_ood(e4, e6)
-    write_tables(e1, e2b, e2a, e3, e4, e5, e6)
-    print(f"[ASSETS] Generated 5 PDF figures -> {FIG_DIR} and 8 LaTeX tables -> {TAB_DIR}")
+    write_tables(e1, e2b, e2a, e2_long, e2_cnf, e4, e5, e6)
+    print(f"[ASSETS v2] Generated 5 PDF figures -> {FIG_DIR} and 9 LaTeX tables -> {TAB_DIR}")
 
 
 if __name__ == "__main__":

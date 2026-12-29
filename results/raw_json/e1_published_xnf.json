@@ -100,7 +100,12 @@
           14,
           0.023
         ]
-      ]
+      ],
+      "par2_ci95_mean": [
+        24.0054,
+        33.6023
+      ],
+      "median_solved_s": 0.0135
     },
     "Xorricane-2XNF": {
       "n_instances": 50,
@@ -198,7 +203,12 @@
           14,
           0.021
         ]
-      ]
+      ],
+      "par2_ci95_mean": [
+        24.0051,
+        33.6022
+      ],
+      "median_solved_s": 0.0135
     },
     "2-Xornado-2XNF": {
       "n_instances": 50,
@@ -312,7 +322,12 @@
           18,
           18.291
         ]
-      ]
+      ],
+      "par2_ci95_mean": [
+        20.9292,
+        31.2127
+      ],
+      "median_solved_s": 0.239
     },
     "MapleChrono-CNF": {
       "n_instances": 50,
@@ -394,7 +409,12 @@
           10,
           7.57005
         ]
-      ]
+      ],
+      "par2_ci95_mean": [
+        28.7517,
+        36.506
+      ],
+      "median_solved_s": 4.73997
     },
     "CaDiCaL-3.0.0-CNF": {
       "n_instances": 50,
@@ -488,7 +508,12 @@
           13,
           13.8593
         ]
-      ]
+      ],
+      "par2_ci95_mean": [
+        25.3115,
+        34.6412
+      ],
+      "median_solved_s": 0.33194
     },
     "Glucose-4.2-CNF": {
       "n_instances": 50,
@@ -570,7 +595,12 @@
           10,
           2.65645
         ]
-      ]
+      ],
+      "par2_ci95_mean": [
+        27.5723,
+        36.1309
+      ],
+      "median_solved_s": 1.04821
     },
     "CMS5-XCNF": {
       "n_instances": 50,
@@ -627,6 +657,85 @@
         [
           8,
           18.32319
+        ]
+      ],
+      "par2_ci95_mean": [
+        33.0597,
+        38.4005
+      ],
+      "median_solved_s": 13.84947
+    },
+    "Kissat-4.0.2-CNF": {
+      "n_instances": 50,
+      "n_solved": 11,
+      "solve_rate": 0.22,
+      "par2": 31.5823,
+      "par2_ci95_mean": [
+        26.6673,
+        35.5188
+      ],
+      "median_solved_s": 0.67159,
+      "time_stats_solved": {
+        "n": 11,
+        "mean": 1.73752,
+        "std": 3.23624,
+        "median": 0.67159,
+        "iqr": 0.30668,
+        "min": 0.539,
+        "max": 11.46759,
+        "ci95_median": [
+          0.62728,
+          1.1897
+        ],
+        "ci95_mean": [
+          0.66183,
+          3.75736
+        ]
+      },
+      "cactus": [
+        [
+          1,
+          0.539
+        ],
+        [
+          2,
+          0.60459
+        ],
+        [
+          3,
+          0.62728
+        ],
+        [
+          4,
+          0.66549
+        ],
+        [
+          5,
+          0.66617
+        ],
+        [
+          6,
+          0.67159
+        ],
+        [
+          7,
+          0.67473
+        ],
+        [
+          8,
+          0.71643
+        ],
+        [
+          9,
+          1.1897
+        ],
+        [
+          10,
+          1.29017
+        ],
+        [
+          11,
+          11.46759
         ]
       ]
     }
@@ -2745,7 +2854,310 @@
         "wall_s": 20.0,
         "conflicts": null
       }
+    ],
+    "Kissat-4.0.2-CNF": [
+      {
+        "stem": "tmp0_2yv2md",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmp0iipytzv",
+        "status": "SAT",
+        "wall_s": 0.67159,
+        "conflicts": null
+      },
+      {
+        "stem": "tmp0tosg3n5",
+        "status": "SAT",
+        "wall_s": 1.1897,
+        "conflicts": null
+      },
+      {
+        "stem": "tmp15coy4cx",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmp1xxpavq5",
+        "status": "SAT",
+        "wall_s": 0.60459,
+        "conflicts": null
+      },
+      {
+        "stem": "tmp3713euho",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmp3g3f82vv",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmp4ui7zlie",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmp5sodla4w",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmp5zu62cf_",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmp86kx4ru_",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmp94o0gmwt",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmp985tm6cn",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmp9gbqngnw",
+        "status": "SAT",
+        "wall_s": 0.539,
+        "conflicts": null
+      },
+      {
+        "stem": "tmp_d1xrbgn",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpagq8f1bj",
+        "status": "SAT",
+        "wall_s": 0.62728,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpborqf5jg",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpc_s53oho",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpd09_hno1",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpdchqvtq0",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpfk2l8fp8",
+        "status": "SAT",
+        "wall_s": 0.67473,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpgmh2blh0",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpi99x1s4z",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpilvbsjx4",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpkquig1jt",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmplb20x4sa",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpm5w08w7w",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpn0jud_to",
+        "status": "SAT",
+        "wall_s": 0.66549,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpn1uaqlcc",
+        "status": "SAT",
+        "wall_s": 11.46759,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpnvqgr30h",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpol5vgpas",
+        "status": "SAT",
+        "wall_s": 0.66617,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpp37vvrx3",
+        "status": "SAT",
+        "wall_s": 1.29017,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpp4b0ewm7",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmppdzw6ahj",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmppgtmoyen",
+        "status": "SAT",
+        "wall_s": 0.71643,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpr4uys4o7",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmps5kwn9kv",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpshc_0lf2",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpt2t5c67b",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpt6tapbf8",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpuggynikc",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpv1bh0ebt",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpvxk1t18u",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpw9ndilvc",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpwchcc7lm",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpwt5c6baf",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpxay2pwk_",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpxo7vqinw",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpygbjjrlw",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      },
+      {
+        "stem": "tmpykpm_zhq",
+        "status": "TIMEOUT",
+        "wall_s": 20.0,
+        "conflicts": null
+      }
     ]
   },
-  "elapsed_s": 5838.14
+  "elapsed_s": 5838.14,
+  "kissat_note": "Kissat 4.0.2 (rel-4.0.2, commit f7e5776) compiled natively in Linux Docker (GCC 15.1.1 -O3 -DNDEBUG -DQUIET), pinned single-core (--cpuset-cpus=0/2), T_cap=20s."
 }

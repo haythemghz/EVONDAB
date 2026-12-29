@@ -13,6 +13,10 @@ dist/
 # Keep third-party upstream clones out of public repo (licenses & manifests tracked)
 third_party/Xorricane-paper/
 third_party/2-Xornado/
+third_party/kissat/
+third_party/bin/
+results/checkpoints/e2long_rows/
+results/checkpoints/cpp_genomes/
 
 # Keep manuscript sources, PDFs, checkpoints, and images out of neutral code repo
 paper/

@@ -98,7 +98,12 @@
           6,
           0.023
         ]
-      ]
+      ],
+      "par2_ci95_mean": [
+        20.0067,
+        36.0012
+      ],
+      "median_solved_s": 0.0125
     },
     "Xorricane-OptunaTPE-Flags": {
       "n_instances": 20,
@@ -138,7 +143,12 @@
           6,
           0.029
         ]
-      ]
+      ],
+      "par2_ci95_mean": [
+        20.011,
+        36.0022
+      ],
+      "median_solved_s": 0.0225
     },
     "LinCascade-GP-Xorricane": {
       "n_instances": 20,
@@ -178,7 +188,12 @@
           6,
           0.014
         ]
-      ]
+      ],
+      "par2_ci95_mean": [
+        20.0053,
+        36.001
+      ],
+      "median_solved_s": 0.0105
     },
     "2-Xornado-Default": {
       "n_instances": 20,
@@ -226,7 +241,12 @@
           8,
           18.291
         ]
-      ]
+      ],
+      "par2_ci95_mean": [
+        16.8634,
+        32.9566
+      ],
+      "median_solved_s": 0.2565
     },
     "ReLin-GP-2Xornado": {
       "n_instances": 20,
@@ -266,7 +286,12 @@
           6,
           1.17742
         ]
-      ]
+      ],
+      "par2_ci95_mean": [
+        20.3534,
+        36.0685
+      ],
+      "median_solved_s": 0.68891
     }
   },
   "xorr_runs": [

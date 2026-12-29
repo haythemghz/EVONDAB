@@ -1,7 +1,8 @@
 {
-  "experiment": "e5_key_recovery",
+  "experiment": "e5_key_recovery_observability_audit",
   "t_cap_s": 8,
-  "configs": {
+  "n_per_regime": 6,
+  "regimes": {
     "a1_b1_k80_NR-Tag-Only": {
       "a_rounds": 1,
       "b_rounds": 1,
@@ -9,24 +10,35 @@
       "n_queries": 1,
       "threat_label": "NR-Tag-Only",
       "observe_rate_ct": false,
-      "n_instances": 2,
+      "n_instances": 6,
       "cadical300": {
         "solved": 0,
         "verified": 0,
         "unique_confirmed": 0,
         "wilson_ci95": [
           0.0,
-          0.658
+          0.39
         ],
-        "par2": 16.0
+        "par2": 16.0,
+        "par2_ci95_mean": [
+          16.0,
+          16.0
+        ],
+        "median_solved_s": null
       },
       "xorricane_xnf": {
         "solved": 0,
+        "verified": 0,
         "wilson_ci95": [
           0.0,
-          0.658
+          0.39
         ],
         "par2": 16.0,
+        "par2_ci95_mean": [
+          16.0,
+          16.0
+        ],
+        "median_solved_s": null,
         "med_confl": null
       }
     },
@@ -37,25 +49,36 @@
       "n_queries": 1,
       "threat_label": "NR-CPA-16B",
       "observe_rate_ct": true,
-      "n_instances": 2,
+      "n_instances": 6,
       "cadical300": {
-        "solved": 2,
-        "verified": 2,
-        "unique_confirmed": 2,
+        "solved": 6,
+        "verified": 6,
+        "unique_confirmed": 6,
         "wilson_ci95": [
-          0.342,
+          0.61,
           1.0
         ],
-        "par2": 0.0785
+        "par2": 0.2664,
+        "par2_ci95_mean": [
+          0.1145,
+          0.503
+        ],
+        "median_solved_s": 0.1702
       },
       "xorricane_xnf": {
-        "solved": 2,
+        "solved": 6,
+        "verified": 6,
         "wilson_ci95": [
-          0.342,
+          0.61,
           1.0
         ],
-        "par2": 0.0215,
-        "med_confl": 857
+        "par2": 0.0198,
+        "par2_ci95_mean": [
+          0.0193,
+          0.0203
+        ],
+        "median_solved_s": 0.02,
+        "med_confl": 1718
       }
     },
     "a1_b1_k80_NR-2Q": {
@@ -65,25 +88,36 @@
       "n_queries": 2,
       "threat_label": "NR-2Q",
       "observe_rate_ct": true,
-      "n_instances": 2,
+      "n_instances": 6,
       "cadical300": {
-        "solved": 2,
-        "verified": 2,
-        "unique_confirmed": 2,
+        "solved": 6,
+        "verified": 6,
+        "unique_confirmed": 6,
         "wilson_ci95": [
-          0.342,
+          0.61,
           1.0
         ],
-        "par2": 0.1015
+        "par2": 0.1396,
+        "par2_ci95_mean": [
+          0.1294,
+          0.1497
+        ],
+        "median_solved_s": 0.1388
       },
       "xorricane_xnf": {
-        "solved": 2,
+        "solved": 6,
+        "verified": 6,
         "wilson_ci95": [
-          0.342,
+          0.61,
           1.0
         ],
-        "par2": 0.0375,
-        "med_confl": 76
+        "par2": 0.042,
+        "par2_ci95_mean": [
+          0.0397,
+          0.0443
+        ],
+        "median_solved_s": 0.041,
+        "med_confl": 54
       }
     },
     "a1_b1_k80_NM-2Q": {
@@ -93,25 +127,36 @@
       "n_queries": 2,
       "threat_label": "NM-2Q",
       "observe_rate_ct": true,
-      "n_instances": 2,
+      "n_instances": 6,
       "cadical300": {
-        "solved": 2,
-        "verified": 2,
-        "unique_confirmed": 2,
+        "solved": 6,
+        "verified": 6,
+        "unique_confirmed": 6,
         "wilson_ci95": [
-          0.342,
+          0.61,
           1.0
         ],
-        "par2": 0.1622
+        "par2": 0.4598,
+        "par2_ci95_mean": [
+          0.2139,
+          0.7615
+        ],
+        "median_solved_s": 0.2799
       },
       "xorricane_xnf": {
-        "solved": 2,
+        "solved": 5,
+        "verified": 5,
         "wilson_ci95": [
-          0.342,
-          1.0
+          0.436,
+          0.97
         ],
-        "par2": 0.035,
-        "med_confl": 395
+        "par2": 2.7008,
+        "par2_ci95_mean": [
+          0.0403,
+          8.0207
+        ],
+        "median_solved_s": 0.041,
+        "med_confl": 1527
       }
     },
     "a2_b1_k32_NR-Tag-Only": {
@@ -121,24 +166,35 @@
       "n_queries": 1,
       "threat_label": "NR-Tag-Only",
       "observe_rate_ct": false,
-      "n_instances": 2,
+      "n_instances": 6,
       "cadical300": {
         "solved": 0,
         "verified": 0,
         "unique_confirmed": 0,
         "wilson_ci95": [
           0.0,
-          0.658
+          0.39
         ],
-        "par2": 16.0
+        "par2": 16.0,
+        "par2_ci95_mean": [
+          16.0,
+          16.0
+        ],
+        "median_solved_s": null
       },
       "xorricane_xnf": {
         "solved": 0,
+        "verified": 0,
         "wilson_ci95": [
           0.0,
-          0.658
+          0.39
         ],
         "par2": 16.0,
+        "par2_ci95_mean": [
+          16.0,
+          16.0
+        ],
+        "median_solved_s": null,
         "med_confl": null
       }
     },
@@ -149,25 +205,36 @@
       "n_queries": 1,
       "threat_label": "NR-CPA-16B",
       "observe_rate_ct": true,
-      "n_instances": 2,
+      "n_instances": 6,
       "cadical300": {
-        "solved": 2,
-        "verified": 2,
-        "unique_confirmed": 2,
+        "solved": 6,
+        "verified": 6,
+        "unique_confirmed": 6,
         "wilson_ci95": [
-          0.342,
+          0.61,
           1.0
         ],
-        "par2": 0.0889
+        "par2": 0.1379,
+        "par2_ci95_mean": [
+          0.1304,
+          0.1443
+        ],
+        "median_solved_s": 0.1408
       },
       "xorricane_xnf": {
-        "solved": 2,
+        "solved": 6,
+        "verified": 6,
         "wilson_ci95": [
-          0.342,
+          0.61,
           1.0
         ],
-        "par2": 0.028,
-        "med_confl": 82
+        "par2": 0.0345,
+        "par2_ci95_mean": [
+          0.033,
+          0.036
+        ],
+        "median_solved_s": 0.0345,
+        "med_confl": 68
       }
     },
     "a2_b1_k32_NR-2Q": {
@@ -177,26 +244,38 @@
       "n_queries": 2,
       "threat_label": "NR-2Q",
       "observe_rate_ct": true,
-      "n_instances": 2,
+      "n_instances": 6,
       "cadical300": {
-        "solved": 2,
-        "verified": 2,
-        "unique_confirmed": 2,
+        "solved": 6,
+        "verified": 6,
+        "unique_confirmed": 6,
         "wilson_ci95": [
-          0.342,
+          0.61,
           1.0
         ],
-        "par2": 0.2004
+        "par2": 0.2461,
+        "par2_ci95_mean": [
+          0.217,
+          0.2811
+        ],
+        "median_solved_s": 0.2304
       },
       "xorricane_xnf": {
-        "solved": 2,
+        "solved": 6,
+        "verified": 6,
         "wilson_ci95": [
-          0.342,
+          0.61,
           1.0
         ],
-        "par2": 0.0645,
-        "med_confl": 114
+        "par2": 0.0695,
+        "par2_ci95_mean": [
+          0.0662,
+          0.0725
+        ],
+        "median_solved_s": 0.0705,
+        "med_confl": 97
       }
     }
-  }
+  },
+  "elapsed_s": 385.71
 }

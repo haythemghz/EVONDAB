@@ -16,7 +16,12 @@
       "med_conflicts": 207.0,
       "mean_redundancy": 0.0,
       "mean_n_multi": 0.0,
-      "mean_overhead_s": 0.0
+      "mean_overhead_s": 0.0,
+      "par2_ci95_mean": [
+        4.3929,
+        10.9292
+      ],
+      "median_solved_s": 0.0345
     },
     "2_Static_OneShot_GP": {
       "n_instances": 44,
@@ -30,7 +35,12 @@
       "med_conflicts": 143.0,
       "mean_redundancy": 0.0,
       "mean_n_multi": 0.0,
-      "mean_overhead_s": 0.0
+      "mean_overhead_s": 0.0,
+      "par2_ci95_mean": [
+        5.4822,
+        12.5606
+      ],
+      "median_solved_s": 0.037
     },
     "3_LinCascade_GP_ValSel": {
       "n_instances": 44,
@@ -46,7 +56,12 @@
       "mean_n_multi": 0.0,
       "mean_overhead_s": 0.0,
       "expr": "lin_len_min",
-      "complexity": 2
+      "complexity": 2,
+      "par2_ci95_mean": [
+        4.3942,
+        10.93
+      ],
+      "median_solved_s": 0.0385
     },
     "4_LinCascade_ActiveMV_S1": {
       "n_instances": 44,
@@ -62,7 +77,12 @@
       "mean_n_multi": 4.61,
       "mean_overhead_s": 0.3313,
       "expr": "lin_deg",
-      "complexity": 2
+      "complexity": 2,
+      "par2_ci95_mean": [
+        5.2593,
+        11.6855
+      ],
+      "median_solved_s": 0.44082
     },
     "5_LinCascade_Collapse_S0": {
       "n_instances": 44,
@@ -78,7 +98,12 @@
       "mean_n_multi": 0.0,
       "mean_overhead_s": 0.3288,
       "expr": "if(1.25>0, clause_collapse_yield, lin_weight)",
-      "complexity": 7
+      "complexity": 7,
+      "par2_ci95_mean": [
+        6.8771,
+        13.3553
+      ],
+      "median_solved_s": 0.4672
     },
     "6_PairForce_LinCasc": {
       "n_instances": 44,
@@ -92,7 +117,12 @@
       "med_conflicts": 129.0,
       "mean_redundancy": 0.0,
       "mean_n_multi": 0.0,
-      "mean_overhead_s": 0.3319
+      "mean_overhead_s": 0.3319,
+      "par2_ci95_mean": [
+        5.7841,
+        12.7218
+      ],
+      "median_solved_s": 0.47063
     },
     "7_OptunaTPE_Flags": {
       "n_instances": 44,
@@ -106,7 +136,12 @@
       "med_conflicts": 164.0,
       "mean_redundancy": 0.0,
       "mean_n_multi": 0.0,
-      "mean_overhead_s": 0.0
+      "mean_overhead_s": 0.0,
+      "par2_ci95_mean": [
+        6.5754,
+        13.653
+      ],
+      "median_solved_s": 0.042
     },
     "8_RandomGrammar": {
       "n_instances": 44,
@@ -120,7 +155,12 @@
       "med_conflicts": 176.0,
       "mean_redundancy": 0.0,
       "mean_n_multi": 0.0,
-      "mean_overhead_s": 0.3158
+      "mean_overhead_s": 0.3158,
+      "par2_ci95_mean": [
+        4.7125,
+        11.1513
+      ],
+      "median_solved_s": 0.42943
     }
   },
   "wilcoxon_vs_lincascade": {

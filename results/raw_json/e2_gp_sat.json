@@ -1568,7 +1568,12 @@
             30,
             0.054
           ]
-        ]
+        ],
+        "par2_ci95_mean": [
+          4.3942,
+          10.9293
+        ],
+        "median_solved_s": 0.0385
       },
       "Xorricane-Default": {
         "n_instances": 44,
@@ -1722,7 +1727,12 @@
             30,
             0.054
           ]
-        ]
+        ],
+        "par2_ci95_mean": [
+          4.3929,
+          10.9286
+        ],
+        "median_solved_s": 0.0345
       },
       "2-Xornado-Default": {
         "n_instances": 44,
@@ -1816,7 +1826,12 @@
             15,
             10.915
           ]
-        ]
+        ],
+        "par2_ci95_mean": [
+          15.8873,
+          20.6131
+        ],
+        "median_solved_s": 6.112
       },
       "StaticOneShot-GP": {
         "n_instances": 44,
@@ -1962,7 +1977,12 @@
             28,
             0.053
           ]
-        ]
+        ],
+        "par2_ci95_mean": [
+          5.4822,
+          12.5606
+        ],
+        "median_solved_s": 0.037
       },
       "Xorricane-Degree-GP": {
         "n_instances": 44,
@@ -2112,7 +2132,12 @@
             29,
             0.89538
           ]
-        ]
+        ],
+        "par2_ci95_mean": [
+          5.2366,
+          11.6892
+        ],
+        "median_solved_s": 0.4229
       },
       "Xorricane-Pivot-GP": {
         "n_instances": 44,
@@ -2262,7 +2287,12 @@
             29,
             0.892002
           ]
-        ]
+        ],
+        "par2_ci95_mean": [
+          5.2391,
+          11.6881
+        ],
+        "median_solved_s": 0.42507
       },
       "PairForce-LinCasc": {
         "n_instances": 44,
@@ -2408,7 +2438,12 @@
             28,
             0.906795
           ]
-        ]
+        ],
+        "par2_ci95_mean": [
+          5.7841,
+          12.7218
+        ],
+        "median_solved_s": 0.47063
       },
       "RandomGrammar": {
         "n_instances": 44,
@@ -2562,7 +2597,12 @@
             30,
             0.917865
           ]
-        ]
+        ],
+        "par2_ci95_mean": [
+          4.7125,
+          11.1513
+        ],
+        "median_solved_s": 0.42943
       },
       "OptunaTPE-Flags": {
         "n_instances": 44,
@@ -2700,7 +2740,12 @@
             26,
             0.06
           ]
-        ]
+        ],
+        "par2_ci95_mean": [
+          6.5754,
+          13.653
+        ],
+        "median_solved_s": 0.042
       }
     },
     "static_gp_best_genome": {
@@ -4626,7 +4671,12 @@
             44,
             2.13359
           ]
-        ]
+        ],
+        "par2_ci95_mean": [
+          0.3947,
+          0.6552
+        ],
+        "median_solved_s": 0.3535
       },
       "CaDiCaL-3.0.0-Default": {
         "n_instances": 44,
@@ -4816,7 +4866,12 @@
             39,
             7.413033
           ]
-        ]
+        ],
+        "par2_ci95_mean": [
+          1.3081,
+          5.5721
+        ],
+        "median_solved_s": 0.15024
       },
       "Glucose-4.2-Default": {
         "n_instances": 44,
@@ -4998,7 +5053,12 @@
             37,
             11.663596
           ]
-        ]
+        ],
+        "par2_ci95_mean": [
+          2.3994,
+          7.5585
+        ],
+        "median_solved_s": 0.08861
       },
       "MapleChrono-Default": {
         "n_instances": 44,
@@ -5156,7 +5216,12 @@
             31,
             9.64696
           ]
-        ]
+        ],
+        "par2_ci95_mean": [
+          5.4066,
+          11.5996
+        ],
+        "median_solved_s": 0.32651
       },
       "CaDiCaL-Degree-CnC": {
         "n_instances": 44,
@@ -5358,7 +5423,12 @@
             42,
             2.780857
           ]
-        ]
+        ],
+        "par2_ci95_mean": [
+          0.6412,
+          3.4001
+        ],
+        "median_solved_s": 0.34021
       },
       "CaDiCaL-Pivot-CnC": {
         "n_instances": 44,
@@ -5560,7 +5630,12 @@
             42,
             2.803783
           ]
-        ]
+        ],
+        "par2_ci95_mean": [
+          0.6416,
+          3.3928
+        ],
+        "median_solved_s": 0.34326
       }
     },
     "seed_test_par2_stats": {

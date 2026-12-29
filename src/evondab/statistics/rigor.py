@@ -78,6 +78,12 @@ def par2_score(times_s: Sequence[float], solved: Sequence[bool], t_cap: float) -
     return float(np.mean(vals)) if vals else 0.0
 
 
+def par2_ci95_mean(times_s: Sequence[float], solved: Sequence[bool], t_cap: float, n_boot: int = 2000, seed: int = 42) -> Tuple[float, float, float]:
+    """Bootstrap 95% CI strictly for the PAR-2 MEAN (never median!)."""
+    pen = [float(t) if (ok and t <= t_cap) else 2.0 * t_cap for t, ok in zip(times_s, solved)]
+    return bootstrap_ci(pen, stat="mean", n_boot=n_boot, seed=seed)
+
+
 def summary_stats(values: Sequence[float], seed: int = 42) -> Dict:
     arr = np.asarray(values, dtype=np.float64)
     if len(arr) == 0:
