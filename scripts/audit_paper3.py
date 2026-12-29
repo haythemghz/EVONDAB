@@ -53,7 +53,7 @@ def main() -> None:
     checks.append(("3_author_order_and_orcids", ok_auth, "Hermassi 1st, Ghazouani* 2nd w/ ORCIDs"))
 
     # 4. Forbidden meta / De-AI / French / obsolete v1 E3 leaks inside manuscript & cover letter
-    forb = ["de-ai", "deai", "volet ", "ai-written", "chatgpt", "llm-generated", "claude", "copilot", "paper 1", "paper1", "47-clause", "10-seed", "tab5_e3_symbolic", "detbit"]
+    forb = ["de-ai", "deai", "volet ", "ai-written", "chatgpt", "llm-generated", "claude", "copilot", "paper 1", "paper1", "47-clause", "10-seed", "tab5_e3_symbolic", "detbit", "v2 audit", "expanded v2", "previous version"]
     hits = [w for w in forb if w in (full_tex + " " + cl_text + " " + tab_text).lower()]
     checks.append(("4_zero_forbidden_and_e3_terms", len(hits) == 0, f"hits={hits}"))
 
@@ -84,7 +84,7 @@ def main() -> None:
     checks.append(("8_cover_letter_1page", cl_pages == 1, f"pages={cl_pages}"))
 
     # 9. Required v2 JSON artifacts exist
-    req_jsons = ["e0_tests.json", "e1_published_xnf.json", "e2_kissat_linux.json", "e2_gp_sat.json", "e2_benchmark_a.json", "e2_long_cutoff.json", "e2b_cnf_rigorous_audit.json", "e4_coevolution_ablation.json", "e5_key_recovery.json", "e6_generalization.json"]
+    req_jsons = ["e0_tests.json", "e1_published_xnf.json", "e2_kissat_linux.json", "e2_gp_sat.json", "e2_benchmark_a.json", "e2_long_cutoff.json", "e2b_cnf_rigorous_audit.json", "e2_prospective_fresh.json", "e2_hard40_60s.json", "e4_coevolution_ablation.json", "e5_key_recovery.json", "e6_generalization.json"]
     miss_j = [j for j in req_jsons if not (RESULTS / j).exists()]
     checks.append(("9_all_v2_raw_jsons_present", len(miss_j) == 0, f"missing={miss_j}"))
 

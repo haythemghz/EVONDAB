@@ -619,7 +619,57 @@ def write_tables(e1, e2b, e2a, e2_long, e2_cnf, e4, e5, e6) -> None:
         _row("\\textsc{EvoCNF-GP-WithKeyRole} (B, RNG 602)", gc_kr, f"pilot={gc_kr['pilot_budget']}"),
         "\\bottomrule", "\\end{tabular}}", "\\end{table*}",
     ]
+    # Table 9 write
     (TAB_DIR / "tab9_evolved_policies.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # Table 10: Independent Prospective Confirmations (Fresh-50 CNF-CnC & Hard-40 @ 60s)
+    pf = _load("e2_prospective_fresh.json")
+    h40 = _load("e2_hard40_60s.json")
+    lines = [
+        "\\begin{table*}[t]",
+        "\\centering",
+        "\\caption{Independent Fresh-Key Prospective Confirmations (Zero Key Overlap With Benchmark~B; All Parameters and Policies Frozen in Advance). Part~A: \\texttt{test\\_fresh} CNF-CnC Confirmation ($n=50$, $T_{\\mathrm{cap}}=12$\\,s, Unified In-Process \\texttt{CaDiCaL~3.0.0} + Linux \\texttt{Kissat~4.0.2}). Part~B: \\texttt{hard40\\_60s} Confirmation ($n=40$, Config-Only Selection, $T_{\\mathrm{cap}}=60$\\,s, 3 Pinned Cores).}",
+        "\\label{tab:prospective_confirm}",
+        "\\resizebox{\\textwidth}{!}{%",
+        "\\begin{tabular}{llcccccc}",
+        "\\toprule",
+        "Confirmation Set & Method / Solver & Solved & PAR-2 (s) [95\\% Mean CI] & Med.\\ Sol.\\ (s) & Ovh.\\ (ms) & $p_{\\mathrm{F}}$ vs.\\ Base & $p_{\\mathrm{adj}}$ vs.\\ Ref.\\ ($\\delta$) \\\\",
+        "\\midrule",
+    ]
+    p_order = ["Degree-CnC-k4", "EvoCNF-GP-NoRole", "EvoCNF-GP-WithKeyRole", "Manual-KeyBit-CnC-Deg", "Kissat-4.0.2-Default", "CaDiCaL-3.0.0-Default"]
+    pf_c = pf["stats_vs_cadical_default"]
+    pf_d = pf["stats_vs_degree_cnc"]
+    first = True
+    for k in p_order:
+        s = pf["summary"][k]
+        ci = s["par2_ci95_mean"]
+        ms = f"{s['median_solved_s']:.3f}" if s.get("median_solved_s") is not None else "---"
+        pfv = f"{pf_c[k]['fisher_p']:.4f}" if k in pf_c else "---"
+        pdv = f"{_fmt_p(pf_d[k]['p_adj_holm'])} ({pf_d[k]['delta']:.2f})" if k in pf_d else "---"
+        sl = "\\texttt{test\\_fresh}, 50 (12\\,s)" if first else ""
+        first = False
+        lines.append(f"{sl} & {_tex_esc(k)} & {s['n_solved']}/50 & {s['par2']:.4f} [{ci[0]:.2f}, {ci[1]:.2f}] & {ms} & {s['mean_overhead_ms']:.1f} & {pfv} & {pdv} \\\\")
+    lines.append("\\midrule")
+    h_order = ["Kissat-4.0.2-CNF", "Xorricane-Default", "LC-Seed101-Cpp (k=8 MV)"]
+    h_st = h40["stats_vs_xorricane_default"]
+    first = True
+    for k in h_order:
+        s = h40["summary"][k]
+        ci = s["par2_ci95_mean"]
+        ms = f"{s['median_solved_s']:.3f}" if s.get("median_solved_s") is not None else "---"
+        pfv = f"{h_st[k]['fisher_p']:.4f}" if k in h_st else "---"
+        pdv = f"{_fmt_p(h_st[k]['p_adj_holm'])} ({h_st[k]['delta']:.2f})" if k in h_st else "---"
+        sl = "\\texttt{hard40\\_60s}, 40 (60\\,s)" if first else ""
+        first = False
+        lines.append(f"{sl} & {_tex_esc(k)} & {s['n_solved']}/40 & {s['par2']:.3f} [{ci[0]:.2f}, {ci[1]:.2f}] & {ms} & {s['mean_cpp_ovh_ms']:.1f} & {pfv} & {pdv} \\\\")
+    mc = h40["mcnemar_lc_vs_default"]
+    lines += [
+        "\\bottomrule",
+        f"\\multicolumn{{8}}{{l}}{{\\scriptsize Part~A: Base=\\texttt{{CaDiCaL-3.0.0-Default}}, Ref.=\\texttt{{Degree-CnC-k4}}. Part~B: Base=Ref.=\\texttt{{Xorricane-Default}}; exact McNemar (\\texttt{{LC-Seed101-Cpp}} vs.\\ Default): both={mc['both_solved']}, LC-only={mc['lc_only']}, Def-only={mc['default_only']}, neither={mc['neither']}, $p={mc['exact_mcnemar_p']:.4f}$.}} \\\\",
+        "\\end{tabular}}",
+        "\\end{table*}",
+    ]
+    (TAB_DIR / "tab10_prospective_confirm.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main() -> None:

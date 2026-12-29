@@ -10,7 +10,7 @@
     {
       "name": "2_all_refs_defined",
       "ok": true,
-      "detail": "refs=25, missing=[]"
+      "detail": "refs=26, missing=[]"
     },
     {
       "name": "3_author_order_and_orcids",
@@ -25,12 +25,12 @@
     {
       "name": "5_abstract_word_count_and_focus",
       "ok": true,
-      "detail": "words=219, no_12r_in_abs=True"
+      "detail": "words=196, no_12r_in_abs=True"
     },
     {
       "name": "6_page_count_le_16",
       "ok": true,
-      "detail": "pages=12"
+      "detail": "pages=13"
     },
     {
       "name": "7_latex_clean_build",
@@ -70,7 +70,7 @@
     {
       "name": "14_abs_conc_overlap_le_15pct",
       "ok": true,
-      "detail": "jaccard=0.040"
+      "detail": "jaccard=0.049"
     },
     {
       "name": "15_deai_lexical_clean",
@@ -80,12 +80,12 @@
     {
       "name": "16_narrative_prose_compact_lists",
       "ok": true,
-      "detail": "itemize_items=17"
+      "detail": "itemize_items=20"
     },
     {
       "name": "17_figs_and_tabs_present",
       "ok": true,
-      "detail": "figs=6, tabs=10"
+      "detail": "figs=6, tabs=11"
     },
     {
       "name": "18_json_mean_par2_ci_reconciled",

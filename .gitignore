@@ -17,6 +17,7 @@ third_party/kissat/
 third_party/bin/
 results/checkpoints/e2long_rows/
 results/checkpoints/cpp_genomes/
+results/checkpoints/hard40_rows/
 
 # Keep manuscript sources, PDFs, checkpoints, and images out of neutral code repo
 paper/
